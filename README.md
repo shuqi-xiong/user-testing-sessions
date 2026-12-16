@@ -18,6 +18,7 @@ Add these to the end of the session URL:
 - No hash: menu with all options
 - `&net=offline` or `&net=error` to show the offline and failure states
 - Reload the page to reset the data
+- `2026-12-action-marking/qr.html` has a QR code for each option and list, to scan or print
 
 ## Adding a session
 
