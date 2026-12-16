@@ -78,13 +78,14 @@
 <div style="flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; background: #4d51b2; color: #f7f7f7; font-weight: 500; border-top: 3px solid transparent">{{tab}}<template v-if="showCounts"><span>1 239</span></template></div>
 </div>
 <div style="display: flex; align-items: center; gap: 8px; height: 56px; box-sizing: border-box; padding: 0 8px; background: #f7f7f7; border-bottom: 1px solid #dcdcda">
-<div role="group" aria-label="Task status" style="flex: 1; min-width: 0; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none">
+<div role="group" aria-label="Task status" style="flex: 1; min-width: 0; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none">
 <template v-for="ch in statusChipsB">
-<button :aria-pressed="ch.on" @click="ch.toggle" :style="ch.style">{{ch.label}}<span :style="ch.countStyle">{{ch.count}}</span></button>
+<button :aria-pressed="ch.on" @click="ch.toggle" :style="ch.style">{{ch.label}}</button>
 </template>
 </div>
-<button :aria-label="filterLabel" @click="openFilter" :style="filterBtnStyle"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><template v-if="hasFilters"><span aria-hidden="true" style="position: absolute; top: -6px; right: -6px; min-width: 20px; height: 20px; padding: 0 5px; box-sizing: border-box; border-radius: 999px; background: #171c8f; color: #ffffff; border: 2px solid #ffffff; font-size: 11px; font-weight: 700; line-height: 16px; text-align: center">{{fCountText}}</span></template></button>
-<button :aria-label="viewToggleLabel" @click="toggleView" style="width: 40px; height: 40px; flex: none; display: flex; align-items: center; justify-content: center; padding: 0; border-radius: 4px; border: 1px solid #7e81c7; background: #ffffff; color: #171c8f; cursor: pointer">
+<span aria-hidden="true" style="flex: none; width: 1px; height: 40px; background: #dcdcda"></span>
+<button :aria-label="filterLabel" @click="openFilter" style="position: relative; width: 40px; height: 40px; flex: none; display: flex; align-items: center; justify-content: center; padding: 0; border-radius: 999px; border: 1px solid #dcdcda; background: transparent; color: #171c8f; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><template v-if="hasFilters"><span aria-hidden="true" style="position: absolute; top: -6px; right: -6px; min-width: 20px; height: 20px; padding: 0 5px; box-sizing: border-box; border-radius: 999px; background: #171c8f; color: #ffffff; border: 2px solid #ffffff; font-size: 11px; font-weight: 700; line-height: 16px; text-align: center">{{fCountText}}</span></template></button>
+<button :aria-label="viewToggleLabel" @click="toggleView" style="width: 40px; height: 40px; flex: none; display: flex; align-items: center; justify-content: center; padding: 0; border-radius: 999px; border: 1px solid #dcdcda; background: transparent; color: #171c8f; cursor: pointer">
 <template v-if="cardView"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="1"/><path d="M4 10h16M4 14.5h16"/></svg></template>
 <template v-if="tableView"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></svg></template>
 </button>
@@ -183,7 +184,7 @@
 <div @pointerdown="a.down" @pointermove="a.move" @pointerup="a.up" @pointercancel="a.up" :style="a.bodyStyle">
 <div style="display: flex; align-items: center; gap: 8px; min-height: 32px">
 <span style="font-size: 24px; line-height: 32px; font-weight: 700; font-variant-numeric: tabular-nums">{{a.vid}}</span>
-<span style="display: inline-flex; align-items: center; gap: 4px; font-size: 16px; line-height: 24px; color: #63666a"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="3.2 3.87" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg>{{a.kind}}</span>
+<span style="display: inline-flex; align-items: center; gap: 2px; font-size: 16px; line-height: 24px; font-weight: 500; color: #63666a"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="3.2 3.87" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg>{{a.kind}}</span>
 <span style="flex: 1"></span>
 <span :style="a.tagStyle">{{a.tag}}</span>
 <template v-if="a.showDots">
@@ -198,25 +199,25 @@
 </template>
 
 <template v-if="a.isHeat">
-<div style="display: grid; grid-template-columns: 96px 1fr; column-gap: 8px; row-gap: 4px; margin-top: 8px; font-size: 14px; line-height: 20px; font-variant-numeric: tabular-nums">
-<span style="color: #63666a">Started</span><span style="font-weight: 700">{{a.started}}</span>
-<span style="color: #63666a">Last AI</span><span style="font-weight: 700">{{a.lastAI}}</span>
-<span style="color: #63666a">Previous heat</span><span style="font-weight: 700">{{a.prev}}</span>
-<span style="color: #63666a">Last calving</span><span style="font-weight: 700">{{a.calving}}</span>
-<span style="color: #63666a">Intensity</span><span style="font-weight: 700">{{a.intensityText}}</span>
+<div style="display: grid; grid-template-columns: 94px 1fr; column-gap: 12px; row-gap: 4px; margin-top: 16px; font-size: 16px; line-height: 24px; font-variant-numeric: tabular-nums">
+<span style="font-weight: 500; white-space: nowrap">Started</span><span style="font-weight: 700">{{a.started}}</span>
+<span style="font-weight: 500; white-space: nowrap">Last AI</span><span style="font-weight: 700">{{a.lastAI}}</span>
+<span style="font-weight: 500; white-space: nowrap">Previous heat</span><span style="font-weight: 700">{{a.prev}}</span>
+<span style="font-weight: 500; white-space: nowrap">Last calving</span><span style="font-weight: 700">{{a.calving}}</span>
+<span style="font-weight: 500; white-space: nowrap">Intensity</span><span style="font-weight: 700">{{a.intensityText}}</span>
 </div>
-<div style="position: relative; height: 24px; margin-top: 8px" aria-hidden="true">
-<div style="position: absolute; left: 0; right: 0; top: 9px; height: 6px; background: #6f9437"></div>
-<div style="position: absolute; left: 20%; width: 75%; top: 7px; height: 10px; background: #4f7a24"></div>
-<div style="position: absolute; left: 38%; width: 40%; top: 5px; height: 14px; background: #33501a"></div>
+<div style="position: relative; height: 36px; margin-top: 4px" aria-hidden="true">
+<div style="position: absolute; left: 0; width: 21%; top: 14px; height: 8px; background: #aad561"></div>
+<div style="position: absolute; left: 21%; right: 0; top: 13px; height: 10px; background: #8aaf4b"></div>
+<div style="position: absolute; left: 37.7%; width: 45.6%; top: 11px; height: 14px; background: #75953e"></div>
 <div :style="a.markerStyle"><span style="position: absolute; left: -4px; top: -1px; border: 5px solid transparent; border-top-color: #202225"></span><span style="position: absolute; left: -4px; bottom: -1px; border: 5px solid transparent; border-bottom-color: #202225"></span></div>
 </div>
 </template>
 
 <template v-if="a.isHealth">
-<div style="display: grid; grid-template-columns: 96px 1fr; column-gap: 8px; row-gap: 4px; margin-top: 8px; font-size: 14px; line-height: 20px; font-variant-numeric: tabular-nums">
-<span style="color: #63666a">Started</span><span style="font-weight: 700">{{a.started}}</span>
-<span style="color: #63666a">Health</span><span style="display: inline-flex; align-items: center; gap: 2px; font-weight: 700; color: #c30000">{{a.healthNum}}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span>
+<div style="display: grid; grid-template-columns: 94px 1fr; column-gap: 12px; row-gap: 4px; margin-top: 16px; font-size: 16px; line-height: 24px; font-variant-numeric: tabular-nums">
+<span style="font-weight: 500; white-space: nowrap">Started</span><span style="font-weight: 700">{{a.started}}</span>
+<span style="font-weight: 500; white-space: nowrap">Health</span><span style="display: inline-flex; align-items: center; gap: 2px; font-weight: 700; color: #c30000">{{a.healthNum}}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span>
 </div>
 <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-top: 8px">
 <div style="flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 4px">
@@ -293,11 +294,11 @@
 <template v-if="showBar">
 <div :style="barWrapStyle">
 <template v-if="barSimple">
-<div style="display: flex; align-items: stretch; height: 52px">
+<div :style="barRowStyle">
 <template v-if="barActions"><button aria-label="Clear selection" @click="clearSel" style="width: 52px; flex: none; display: flex; align-items: center; justify-content: center; border: 0; padding: 0; background: #121672; color: #f7f7f7; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></template>
 <span :style="barLabelStyle">{{barLabel}}</span>
 <template v-if="noSel">
-<span style="display: flex; align-items: center; padding: 0 8px"><button @click="selectAll" style="height: 36px; padding: 0 12px; border-radius: 4px; border: 0; background: #171c8f; color: #f7f7f7; font-family: inherit; font-size: 14px; line-height: 18px; font-weight: 700; white-space: nowrap; cursor: pointer">{{selectAllText}}</button></span>
+<span :style="selAllWrapStyle"><button @click="selectAll" style="display: inline-flex; align-items: center; gap: 4px; height: 36px; padding: 0 12px; border-radius: 4px; border: 0; background: #171c8f; color: #f7f7f7; font-family: inherit; font-size: 14px; line-height: 18px; font-weight: 700; white-space: nowrap; cursor: pointer">{{selectAllText}}<template v-if="collapsible"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg></template></button></span>
 </template>
 <template v-if="barActions">
 <button :aria-label="pLabel" @click="bulkP" style="width: 64px; flex: none; display: flex; align-items: center; justify-content: center; border: 0; padding: 0; background: #1a771e; color: #ffffff; cursor: pointer">
@@ -525,7 +526,7 @@ class Component extends DCLogic {
     const c = this.cfg(), heat = this.lst() === 'heat', one = ids.length === 1;
     const lab = (t) => one ? t + ' ' + ids[0] : t + ' (' + ids.length + ')';
     const ic = (k) => ({ iInsem: k === 'insem', iTrash: k === 'trash', iCheck: k === 'check', iCheck2: k === 'check2', iEye: k === 'eye', iEyeOff: k === 'eyeoff', iHealth: k === 'health', iUndo: k === 'undo' });
-    const grey = 'background: #e3e4e5; color: #2c2f33; ', green = 'background: #1a771e; color: #ffffff; ', blue = 'background: #00aae8; color: #1b1c1e; ';
+    const grey = 'background: #dcdcda; color: #2c2f33; ', green = 'background: #1a771e; color: #ffffff; ', blue = 'background: #00aae8; color: #1b1c1e; ';
     const b = (label, run, style, k) => Object.assign({ label: lab(label), run, style: seg + style }, ic(k));
     const ign = b('Ignore', () => this.apply(ids, 'ignored'), grey + 'flex: 1', 'eyeoff');
     const undo = b('Back to To do', () => (one ? this.reset(ids[0]) : this.resetMany(ids)), grey + 'flex: 0 0 33.34%', 'undo');
@@ -681,12 +682,12 @@ class Component extends DCLogic {
       return {
         vid: id, kind: d.kind, started: d.started, lastAI: d.lastAI, prev: d.prev, calving: d.calving, intensity: d.intensity, health: d.health, intensityText: d.intensity + ' %', healthText: d.health + ' % ↓', healthNum: d.health + ' %',
         isHeat, isHealth: !isHeat, tag: LABEL[s], selected, pending: !!pend[id],
-        tagStyle: 'display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 4px; font-size: 12px; font-weight: 500; white-space: nowrap; ' + TAG[s],
-        markerStyle: 'position: absolute; top: 0; left: ' + d.marker + '%; width: 2px; height: 24px; margin-left: -1px; background: #202225',
+        tagStyle: 'display: inline-flex; align-items: center; height: 26px; padding: 0 8px; border-radius: 4px; font-size: 14px; line-height: 18px; font-weight: 500; white-space: nowrap; ' + TAG[s],
+        markerStyle: 'position: absolute; top: 0; left: ' + d.marker + '%; width: 2px; height: 36px; margin-left: -1px; background: #202225',
         chips: (d.chips || []).map((x) => { const drop = x !== 'Resting'; return { label: x, drop, style: 'display: inline-flex; align-items: center; gap: 4px; height: 20px; padding: 0 4px; border-radius: 4px; font-size: 12px; line-height: 14px; font-weight: 500; white-space: nowrap; ' + (drop ? 'background: #fddbdb; color: #8e0f0f' : 'background: #fff3e4; color: #9f5c0f'), dot: 'flex: none; width: 8px; height: 8px; border-radius: 999px; background: ' + DOT[x] }; }),
         bars: (d.bars || []).map((h) => ({ s: 'flex: 1; height: ' + Math.round(h * 44 / 48) + 'px; background: #ea5c5c' })),
         showDots: o === '1' && !selMode, showCheck: selMode || (fam4 && this.state.view === 'cards'),
-        boxStyle: 'width: 24px; height: 24px; box-sizing: border-box; border-radius: 4px; display: flex; align-items: center; justify-content: center; ' + (selected ? 'background: #171c8f; border: 2px solid #171c8f' : 'background: #ffffff; border: 2px solid #888c8d'),
+        boxStyle: 'width: 24px; height: 24px; box-sizing: border-box; border-radius: 4px; display: flex; align-items: center; justify-content: center; ' + (selected ? 'background: #171c8f; border: 2px solid #171c8f' : 'background: #ffffff; border: 2px solid #adaeae'),
         toggle: () => this.toggle(id),
         openMenu: () => this.setState({ menu: id }), menuOpen: o === '1' && this.state.menu === id, menuItems,
         showSide: side.length > 0, side,
@@ -712,7 +713,7 @@ class Component extends DCLogic {
     const fCount = fl.groups.length + fl.calving.length + (fl.from ? 1 : 0) + (fl.to ? 1 : 0);
     const fChip = (g, k) => { const on = dr[k].indexOf(g) >= 0; return { label: g, on, toggle: () => this.draftToggle(k, g), style: 'height: 40px; padding: 0 16px; border-radius: 999px; font-size: 16px; cursor: pointer; ' + (on ? 'background: #e9eaf6; border: 2px solid #171c8f; color: #171c8f' : 'background: #ffffff; border: 1px solid #dcdcda; color: #2c2f33') }; };
     const slideMode = this.props.bulk === 'Slide';
-    const barH = fam4 ? (o === '4.1' && n > 0 ? (slideMode ? 182 : 106) : 53) : 0;
+    const barH = fam4 ? (o === '4.1' ? (n > 0 ? (slideMode ? 181 : 105) : 72) : 53) : 0;
     const pager = o !== '4.1', pagerH = pager ? 61 : 0, safe = pager ? '' : ' + env(safe-area-inset-bottom)';
     const selIds = Object.keys(sel);
     let agg = 'todo';
@@ -742,7 +743,7 @@ class Component extends DCLogic {
       headWrapStyle: 'position: absolute; top: 0; left: 0; right: 0; transform: translateY(' + (this.state.collapsed ? '-100%' : '0') + '); visibility: ' + (this.state.collapsed ? 'hidden' : 'visible') + '; transition: transform 220ms ease, visibility 0s linear ' + (this.state.collapsed ? '220ms' : '0s'),
       onScroll: (e) => this.onScroll(e),
       toTop: () => { if (o !== '4.1') return; const el = document.getElementById('lv-scroll'); if (el) el.scrollTo({ top: 0, behavior: 'smooth' }); },
-      statusChipsB: chipDefs.map(([v, lbl]) => { const on = fOn.indexOf(v) >= 0; return { label: lbl, on, count: this.data().filter((d) => st[d.vid] === v).length, toggle: () => this.toggleChip(v), countStyle: 'font-weight: 400; color: #63666a', style: 'flex: none; display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 10px; border-radius: 999px; font-family: inherit; font-size: 14px; line-height: 18px; white-space: nowrap; cursor: pointer; color: #171c8f; ' + (on ? 'background: #e9eaf6; border: 1px solid #171c8f; font-weight: 700' : 'background: #ffffff; border: 1px solid #7e81c7; font-weight: 500') }; }),
+      statusChipsB: chipDefs.map(([v, lbl]) => { const on = fOn.indexOf(v) >= 0; return { label: lbl, on, count: this.data().filter((d) => st[d.vid] === v).length, toggle: () => this.toggleChip(v), countStyle: 'font-weight: 400; color: #63666a', style: 'flex: none; display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 999px; font-family: inherit; font-size: 16px; line-height: 24px; font-weight: 500; white-space: nowrap; cursor: pointer; color: #171c8f; ' + (on ? 'background: #e9eaf6; border: 1px solid #171c8f' : 'background: transparent; border: 1px solid #dcdcda') }; }),
       viewToggleLabel: this.state.view === 'table' ? 'Switch to card view' : 'Switch to table view', toggleView: () => this.switchView(this.state.view === 'table' ? 'cards' : 'table'),
       title: c.title, tab: c.tab, count: animals.length, isHeat, isHealth: !isHeat,
       animals, cardView: !fam4 || this.state.view === 'cards', tableView: fam4 && this.state.view === 'table',
@@ -777,9 +778,10 @@ class Component extends DCLogic {
       tableBtnStyle: viewBtn(this.state.view === 'table'), cardBtnStyle: viewBtn(this.state.view === 'cards'),
       bannerText: "Can't select animals with a different status",
       menuOpen: this.state.menu !== null, closeMenu: () => this.setState({ menu: null }),
-      showPager: pager, barWrapStyle: 'flex: none; background: #ffffff; border-top: 1px solid #dcdcda; box-shadow: 0 -4px 24px #181b5b1a; z-index: 3' + (pager ? '' : '; padding-bottom: env(safe-area-inset-bottom)'), showBar: fam4, barSimple: o === '4' || n === 0, barSlide: o === '4.1' && n > 0 && slideMode, barTap: o === '4.1' && n > 0 && !slideMode, bulkFoot, statusChips, showStatusChips: true, showDuration: false, barActions: o === '4' && n > 0,
+      showPager: pager, barWrapStyle: 'flex: none; background: #ffffff; z-index: 3; ' + (pager ? 'border-top: 1px solid #dcdcda; box-shadow: 0 -4px 24px #181b5b1a' : 'position: relative; border-radius: 20px 20px 0 0; overflow: hidden; margin-top: -20px; box-shadow: 0 -4px 24px #00000026; padding-bottom: env(safe-area-inset-bottom)'),
+      barRowStyle: o === '4.1' ? 'display: flex; align-items: center; justify-content: space-between; padding: 16px 16px 20px' : 'display: flex; align-items: stretch; height: 52px', selAllWrapStyle: 'display: flex; align-items: center; padding: 0 ' + (o === '4.1' ? '0' : '8px'), showBar: fam4, barSimple: o === '4' || n === 0, barSlide: o === '4.1' && n > 0 && slideMode, barTap: o === '4.1' && n > 0 && !slideMode, bulkFoot, statusChips, showStatusChips: true, showDuration: false, barActions: o === '4' && n > 0,
       barLabel: n === 0 ? 'No animals selected' : n + (n === 1 ? ' animal' : ' animals') + ' selected',
-      barLabelStyle: 'flex: 1; display: flex; align-items: center; padding: 0 ' + (n > 0 && o === '4' ? '4px' : '16px') + '; font-size: 14px; ' + (n > 0 && o === '4' ? 'background: #121672; color: #f7f7f7' : 'color: #2c2f33'),
+      barLabelStyle: o === '4.1' ? 'flex: 1; font-size: 16px; line-height: 24px; font-weight: 500; color: #101820' : 'flex: 1; display: flex; align-items: center; padding: 0 ' + (n > 0 && o === '4' ? '4px' : '16px') + '; font-size: 14px; ' + (n > 0 && o === '4' ? 'background: #121672; color: #f7f7f7' : 'color: #2c2f33'),
       slideDownP: (e) => this.slideDown('p', e), slideDownS: (e) => this.slideDown('s', e), slideMove: (e) => this.slideMove(e), slideUp: () => this.slideUp(),
       slidePThumb: thumb('p'), slideSThumb: thumb('s'), slidePFill: fill('p'), slideSFill: fill('s'),
       showHint: o === '3' && this.state.hint && !t && !selMode,
