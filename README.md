@@ -25,4 +25,6 @@ Add these to the end of the session URL:
 1. Create a new folder named `YYYY-MM-topic/` with its `index.html`.
 2. Add a link to it in the root `index.html` and a row in the table above.
 
+`fonts/` holds Frutiger Next (Regular, Medium, Bold) as web fonts, shared by all sessions. The font is licensed to Datamars for web use; do not reuse it outside Datamars work.
+
 The prototypes contain example data only. No real farm or animal data belongs in this repository.
