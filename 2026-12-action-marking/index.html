@@ -300,7 +300,7 @@
 <template v-if="barActions"><button aria-label="Clear selection" @click="clearSel" style="width: 52px; flex: none; display: flex; align-items: center; justify-content: center; border: 0; padding: 0; background: #121672; color: #f7f7f7; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></template>
 <span :style="barLabelStyle">{{barLabel}}</span>
 <template v-if="noSel">
-<span :style="selAllWrapStyle"><button @click="selectAll" style="display: inline-flex; align-items: center; gap: 4px; height: 36px; padding: 0 12px; border-radius: 4px; border: 0; background: #171c8f; color: #f7f7f7; font-family: inherit; font-size: 14px; line-height: 18px; font-weight: 700; white-space: nowrap; cursor: pointer">{{selectAllText}}<template v-if="collapsible"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg></template></button></span>
+<span :style="selAllWrapStyle"><button @click="selectAll" :style="selAllBtnStyle">{{selectAllText}}<template v-if="collapsible"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg></template></button></span>
 </template>
 <template v-if="barActions">
 <button :aria-label="pLabel" @click="bulkP" style="width: 64px; flex: none; display: flex; align-items: center; justify-content: center; border: 0; padding: 0; background: #1a771e; color: #ffffff; cursor: pointer">
@@ -315,7 +315,7 @@
 </div>
 </template>
 <template v-if="barTap">
-<div style="display: flex; align-items: center; justify-content: space-between; height: 52px; padding: 12px 8px 4px 16px; font-size: 16px; line-height: 24px; font-weight: 500; color: #101820"><span style="display: flex; align-items: center; gap: 8px"><span>{{barLabel}}</span><button @click="clearSel" style="height: 36px; border: 0; padding: 0 4px; background: transparent; color: #171c8f; font-family: inherit; font-size: 16px; text-decoration: underline; cursor: pointer">Clear</button></span><button @click="selectAll" style="height: 36px; padding: 0 12px; border-radius: 4px; border: 0; background: #171c8f; color: #f7f7f7; font-family: inherit; font-size: 14px; line-height: 18px; font-weight: 700; white-space: nowrap; cursor: pointer">{{selectAllText}}</button></div>
+<div style="display: flex; align-items: center; justify-content: space-between; height: 52px; padding: 12px 8px 4px 16px; font-size: 16px; line-height: 24px; font-weight: 500; color: #101820"><span style="display: flex; align-items: center; gap: 8px"><span>{{barLabel}}</span><button @click="clearSel" style="height: 36px; border: 0; padding: 0 4px; background: transparent; color: #171c8f; font-family: inherit; font-size: 16px; text-decoration: underline; cursor: pointer">Clear</button></span><button @click="selectAll" :style="selAllBtnStyle">{{selectAllText}}</button></div>
 <div style="display: flex; align-items: stretch; height: 52px; border-top: 1px solid #dcdcda">
 <template v-for="f in bulkFoot">
 <button :aria-label="f.label" @click="f.run" :style="f.style">
@@ -333,7 +333,7 @@
 </template>
 <template v-if="barSlide">
 <div style="padding: 10px 16px 12px">
-<div style="display: flex; align-items: center; justify-content: space-between; height: 36px; font-size: 14px"><span style="display: flex; align-items: center; gap: 10px"><span>{{barLabel}}</span><button @click="clearSel" style="height: 36px; border: 0; padding: 0 4px; background: transparent; color: #171c8f; font-size: 14px; text-decoration: underline; cursor: pointer">Clear</button></span><button @click="selectAll" style="height: 36px; padding: 0 12px; border-radius: 4px; border: 0; background: #171c8f; color: #f7f7f7; font-family: inherit; font-size: 14px; line-height: 18px; font-weight: 700; white-space: nowrap; cursor: pointer">{{selectAllText}}</button></div>
+<div style="display: flex; align-items: center; justify-content: space-between; height: 36px; font-size: 14px"><span style="display: flex; align-items: center; gap: 10px"><span>{{barLabel}}</span><button @click="clearSel" style="height: 36px; border: 0; padding: 0 4px; background: transparent; color: #171c8f; font-size: 14px; text-decoration: underline; cursor: pointer">Clear</button></span><button @click="selectAll" :style="selAllBtnStyle">{{selectAllText}}</button></div>
 <div style="position: relative; height: 52px; margin-top: 8px; border-radius: 4px; background: #f3f3f3; overflow: hidden">
 <div :style="slidePFill"></div>
 <span style="position: absolute; left: 64px; top: 0; bottom: 0; display: flex; align-items: center; font-size: 14px; color: #63666a">{{slidePText}}</span>
@@ -871,6 +871,7 @@ class Component extends DCLogic {
           events: isHeat ? [{ t: 'Heat detected', w: '15 Dec 2026 (a day ago)', dot: dot('#8aaf4b') }, { t: 'Insemination', w: '24 Nov 2026 (22 days ago)', dot: dot('#ff8800') }, { t: 'Lactation status changed', w: '7 Nov 2026 (39 days ago)', dot: dot('#20c997') }] : [{ t: 'Health alert', w: '16 Dec 2026 (today)', dot: dot('#ce0000') }, { t: 'Heat detected', w: '30 Nov 2026 (16 days ago)', dot: dot('#8aaf4b') }, { t: 'Lactation status changed', w: '7 Nov 2026 (39 days ago)', dot: dot('#20c997') }],
           info: [['Group', 'Default group'], ['VID', a.vid], ['EID', String(982000123450000 + n)], ['LID', 'None'], ['Age', a.kind === 'Heifer' ? '14 months' : (3 + n % 6) + ' years'], ['Gender', 'Female'], ['Active tag', (0x84c5c000 + n).toString(16)]].map(([l, v]) => ({ l, v })) }); })(),
       filterBtnB: 'position: relative; width: 40px; height: 40px; flex: none; display: flex; align-items: center; justify-content: center; padding: 0; border-radius: 999px; cursor: pointer; color: #171c8f; ' + (fCount > 0 ? 'border: 1px solid #171c8f; background: #e9eaf6' : 'border: 1px solid #dcdcda; background: transparent'),
+      selAllBtnStyle: 'display: inline-flex; align-items: center; gap: 4px; height: 36px; box-sizing: border-box; padding: 0 12px; border-radius: 4px; font-family: inherit; font-size: 14px; line-height: 18px; font-weight: 700; white-space: nowrap; cursor: pointer; ' + (allSelected ? 'border: 1px solid #7e81c7; background: #ffffff; color: #171c8f' : 'border: 1px solid #171c8f; background: #171c8f; color: #f7f7f7'),
       title: c.title, tab: c.tab, count: o === '4.1' ? this.data().filter((d) => st[d.vid] !== 'ignored').length : animals.length, isHeat, isHealth: !isHeat,
       animals, cardView: !fam4 || this.state.view === 'cards', tableView: fam4 && this.state.view === 'table',
       selHeader: selMode, normalHeader: !selMode, showSelectIcon: !fam4, textBulk: selMode && o !== '2', iconBulk: selMode && o === '2',
