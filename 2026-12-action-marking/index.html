@@ -349,7 +349,7 @@
 <template v-if="filterOpen">
 <div style="position: absolute; inset: 0; z-index: 20; display: flex; flex-direction: column; justify-content: flex-end">
 <button aria-label="Close filters" @click="closeFilter" style="position: absolute; inset: 0; border: 0; padding: 0; background: rgba(32, 34, 37, 0.48); cursor: default"></button>
-<div role="dialog" aria-label="Filters" style="position: relative; background: #ffffff; border-radius: 16px 16px 0 0; box-shadow: 0 -4px 24px #181b5b29; padding: 10px 0 24px">
+<div role="dialog" aria-label="Filters" style="position: relative; background: #ffffff; border-radius: 16px 16px 0 0; box-shadow: 0 -4px 24px #181b5b29; padding: 10px 0 24px; max-height: 92%; box-sizing: border-box; overflow-y: auto">
 <div style="width: 40px; height: 5px; border-radius: 3px; background: #c9cacc; margin: 0 auto 6px"></div>
 <div style="display: flex; align-items: center; justify-content: space-between; padding: 0 8px 0 20px; height: 52px; border-bottom: 1px solid #dcdcda">
 <span style="font-size: 20px; font-weight: 700">Filters</span>
@@ -357,6 +357,14 @@
 </div>
 <div style="padding: 8px 20px 0">
 <div style="display: flex; align-items: center; justify-content: space-between; min-height: 32px; margin-top: 8px">
+<span style="font-size: 16px; font-weight: 500">Sort by</span>
+</div>
+<div role="group" aria-label="Sort by" style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px">
+<template v-for="g in sortChips">
+<button :aria-pressed="g.on" @click="g.toggle" :style="g.style">{{g.label}}</button>
+</template>
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between; min-height: 32px; margin-top: 12px">
 <span style="font-size: 16px; font-weight: 500">Rules</span>
 <button @click="clearRules" style="height: 36px; border: 0; padding: 0 4px; background: transparent; color: #171c8f; font-size: 16px; text-decoration: underline; cursor: pointer">Clear</button>
 </div>
@@ -433,7 +441,11 @@ class Component extends DCLogic {
   }
   visible() {
     const L = this.lst(), st = this.state.st[L], f = (this.state.chips || {})[L] || [];
-    return this.data().filter((d) => st[d.vid] !== 'ignored' && (this.opt() === '1' || !f.length || f.indexOf(st[d.vid]) >= 0));
+    const rows = this.data().filter((d) => st[d.vid] !== 'ignored' && (!f.length || f.indexOf(st[d.vid]) >= 0));
+    const so = (this.state.flt || {}).sort || 'duration';
+    if (so === 'value') rows.sort((a, b) => L === 'heat' ? b.intensity - a.intensity : a.health - b.health);
+    if (so === 'vid') rows.sort((a, b) => Number(a.vid) - Number(b.vid));
+    return rows;
   }
   toggleChip(v) {
     const L = this.lst(), C = Object.assign({}, this.state.chips || {}), f = (C[L] || []).slice();
@@ -501,7 +513,7 @@ class Component extends DCLogic {
     if (s === 'checked') return [b('Remove checked', () => (one ? this.reset(ids[0]) : this.resetMany(ids)), grey + 'flex: 0 0 33.34%', 'undo'), b('Mark as done', () => this.apply(ids, 'done'), green + 'flex: 1', 'health')];
     return [undo];
   }
-  emptyF() { return { groups: [], calving: [], from: '', to: '' }; }
+  emptyF() { return { groups: [], calving: [], from: '', to: '', sort: 'duration' }; }
   draftSet(k, v) { const d = Object.assign({}, this.state.draft || this.emptyF()); d[k] = v; this.setState({ draft: d }); }
   draftToggle(k, v) { const d = Object.assign({}, this.state.draft || this.emptyF()); const a = d[k].slice(); const i = a.indexOf(v); if (i >= 0) a.splice(i, 1); else a.push(v); d[k] = a; this.setState({ draft: d }); }
   switchView(v) {
@@ -696,7 +708,7 @@ class Component extends DCLogic {
       title: c.title, tab: c.tab, count: animals.length, isHeat, isHealth: !isHeat,
       animals, cardView: !fam4 || this.state.view === 'cards', tableView: fam4 && this.state.view === 'table',
       selHeader: selMode, normalHeader: !selMode, showSelectIcon: !fam4, textBulk: selMode && o !== '2', iconBulk: selMode && o === '2',
-      showTabs: !selMode, showCounts: fam4, showChipFilters: o === '1' && !selMode, showSelectAllRow: selMode, showViewRow: o !== '1' && !selMode, showViewToggles: fam4,
+      showTabs: !selMode, showCounts: true, showChipFilters: false, showSelectAllRow: selMode, showViewRow: !selMode, showViewToggles: fam4,
       selCount: n, selText: n + ' selected', countText: animals.length + ' animals', noSel: dis, pShort: c.pShort, sShort: c.sShort, pLabel: c.pLabel, sLabel: c.sLabel, pVerb: c.pVerb, sVerb: c.sVerb, slidePText: 'Slide to ' + c.pVerb, slideSText: 'Slide to ' + c.sVerb,
       bulkPStyle: hb('#ffffff', '#171c8f'), bulkSStyle: hb('#ffffff', '#171c8f'),
       bulkPIconStyle: ib('#1a771e', '#ffffff'), bulkSIconStyle: ib('#ffffff', '#2c2f33'),
@@ -704,9 +716,10 @@ class Component extends DCLogic {
       enterSelect: () => this.setState({ sel: {}, menu: null }), exitSelect: () => this.setState({ sel: null, banner: null }),
       openFilter: () => this.setState({ filterOpen: true, draft: JSON.parse(JSON.stringify(this.state.flt || this.emptyF())), menu: null }),
       closeFilter: () => this.setState({ filterOpen: false }),
-      applyFilter: () => { const d = this.state.draft || this.emptyF(); this.setState({ flt: d, filterOpen: false }); const k = d.groups.length + d.calving.length + (d.from ? 1 : 0) + (d.to ? 1 : 0); this.say({ kind: 'info', text: k ? k + (k === 1 ? ' filter' : ' filters') + ' applied.' : 'Filters cleared.' }); },
+      applyFilter: () => { const d = this.state.draft || this.emptyF(), was = (this.state.flt || this.emptyF()); const sorted = (d.sort || 'duration') !== (was.sort || 'duration'); const k0 = was.groups.length + was.calving.length + (was.from ? 1 : 0) + (was.to ? 1 : 0); this.setState({ flt: d, filterOpen: false }); const k = d.groups.length + d.calving.length + (d.from ? 1 : 0) + (d.to ? 1 : 0); const sl = { duration: 'duration', value: isHeat ? 'intensity' : 'health', vid: 'animal number' }[d.sort || 'duration']; this.say({ kind: 'info', text: k ? k + (k === 1 ? ' filter' : ' filters') + ' applied' + (sorted ? ', sorted by ' + sl + '.' : '.') : sorted ? 'Sorted by ' + sl + '.' : k0 ? 'Filters cleared.' : 'No filters applied.' }); },
       filterOpen: !!this.state.filterOpen,
       clearRules: () => {}, clearGroups: () => this.draftSet('groups', []), clearCalving: () => { const d = Object.assign({}, this.state.draft || this.emptyF(), { calving: [], from: '', to: '' }); this.setState({ draft: d }); },
+      sortChips: [['duration', 'Duration'], ['value', isHeat ? 'Intensity' : 'Health'], ['vid', 'Animal number']].map(([v, lbl]) => { const on = (dr.sort || 'duration') === v; return { label: lbl, on, toggle: () => this.draftSet('sort', v), style: 'height: 40px; padding: 0 16px; border-radius: 999px; font-family: inherit; font-size: 16px; cursor: pointer; ' + (on ? 'background: #e9eaf6; border: 2px solid #171c8f; color: #171c8f' : 'background: #ffffff; border: 1px solid #dcdcda; color: #2c2f33') }; }),
       groupChips: ['Default group', 'Males', 'Young stock'].map((g) => fChip(g, 'groups')),
       calvingChips: ['0–30 days', '30–60 days', '60–120 days', '120–200 days', '200+ days'].map((g) => fChip(g, 'calving')),
       fFrom: dr.from, fTo: dr.to, setFrom: (e) => this.draftSet('from', e.target.value), setTo: (e) => this.draftSet('to', e.target.value),
@@ -714,7 +727,7 @@ class Component extends DCLogic {
       filterBtnStyle: 'position: relative; width: 40px; height: 40px; flex: none; border-radius: 999px; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; color: #171c8f; ' + (fCount ? 'background: #e9eaf6; border: 1px solid #7e81c7' : 'background: #ffffff; border: 1px solid #7e81c7'),
       hasFilters: fCount > 0, fCountText: String(fCount),
       selectAll: () => this.selectAll(), allSelected,
-      selectAllText: (() => { const f = (this.state.chips || {})[L] || []; const k = this.allPool().length; if (allSelected) return 'Deselect all'; return (o !== '1' && f.length === 1 ? 'Select all' : 'Select all to do') + ' (' + k + ')'; })(), clearSel: () => this.setState({ sel: null, banner: null }),
+      selectAllText: (() => { const f = (this.state.chips || {})[L] || []; const k = this.allPool().length; if (allSelected) return 'Deselect all'; return (f.length === 1 ? 'Select all' : 'Select all to do') + ' (' + k + ')'; })(), clearSel: () => this.setState({ sel: null, banner: null }),
       selectAllBox: 'width: 24px; height: 24px; box-sizing: border-box; border-radius: 4px; display: flex; align-items: center; justify-content: center; ' + (allSelected ? 'background: #171c8f; border: 2px solid #171c8f' : 'background: #ffffff; border: 2px solid #888c8d'),
       showSideToggle: o === '2', sideOpen: !!this.state.sideOpen,
       sideToggleLabel: this.state.sideOpen ? 'Hide action buttons' : 'Show action buttons',
@@ -725,7 +738,7 @@ class Component extends DCLogic {
       tableBtnStyle: viewBtn(this.state.view === 'table'), cardBtnStyle: viewBtn(this.state.view === 'cards'),
       bannerText: "Can't select animals with a different status",
       menuOpen: this.state.menu !== null, closeMenu: () => this.setState({ menu: null }),
-      showPager: pager, barWrapStyle: 'flex: none; background: #ffffff; border-top: 1px solid #dcdcda; box-shadow: 0 -4px 24px #181b5b1a; z-index: 3' + (pager ? '' : '; padding-bottom: env(safe-area-inset-bottom)'), showBar: fam4, barSimple: o === '4' || n === 0, barSlide: o === '4.1' && n > 0 && slideMode, barTap: o === '4.1' && n > 0 && !slideMode, bulkFoot, statusChips, showStatusChips: o !== '1', showDuration: false, barActions: o === '4' && n > 0,
+      showPager: pager, barWrapStyle: 'flex: none; background: #ffffff; border-top: 1px solid #dcdcda; box-shadow: 0 -4px 24px #181b5b1a; z-index: 3' + (pager ? '' : '; padding-bottom: env(safe-area-inset-bottom)'), showBar: fam4, barSimple: o === '4' || n === 0, barSlide: o === '4.1' && n > 0 && slideMode, barTap: o === '4.1' && n > 0 && !slideMode, bulkFoot, statusChips, showStatusChips: true, showDuration: false, barActions: o === '4' && n > 0,
       barLabel: n === 0 ? 'No animals selected' : n + (n === 1 ? ' animal' : ' animals') + ' selected',
       barLabelStyle: 'flex: 1; display: flex; align-items: center; padding: 0 ' + (n > 0 && o === '4' ? '4px' : '16px') + '; font-size: 14px; ' + (n > 0 && o === '4' ? 'background: #121672; color: #f7f7f7' : 'color: #2c2f33'),
       slideDownP: (e) => this.slideDown('p', e), slideDownS: (e) => this.slideDown('s', e), slideMove: (e) => this.slideMove(e), slideUp: () => this.slideUp(),
