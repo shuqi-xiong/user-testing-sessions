@@ -574,6 +574,7 @@ class Component extends DCLogic {
   }
   toggleChip(v) {
     const L = this.lst(), C = Object.assign({}, this.state.chips || {}), f = (C[L] || []).slice();
+    if (this.opt() === '4.1') { if (f.length === 1 && f[0] === v) return; C[L] = [v]; this.setState({ chips: C, sel: null }); return; }
     const i = f.indexOf(v); if (i >= 0) f.splice(i, 1); else f.push(v);
     C[L] = f; this.setState({ chips: C, sel: null });
   }
