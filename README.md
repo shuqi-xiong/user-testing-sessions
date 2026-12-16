@@ -2,7 +2,7 @@
 
 Clickable prototypes used in feedback sessions with farmers. Each session has its own folder with a self-contained `index.html` (no build step, no account needed to open it).
 
-Published with GitHub Pages: `https://<owner>.github.io/<repo>/`
+Published with GitHub Pages: <https://shuqi-xiong.github.io/user-testing-sessions/>
 
 ## Sessions
 
