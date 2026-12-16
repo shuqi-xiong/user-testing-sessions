@@ -1,0 +1,27 @@
+# Feedback sessions
+
+Clickable prototypes used in feedback sessions with farmers. Each session has its own folder with a self-contained `index.html` (no build step, no account needed to open it).
+
+Published with GitHub Pages: `https://<owner>.github.io/<repo>/`
+
+## Sessions
+
+| Folder | Topic | Date |
+|---|---|---|
+| `2026-12-action-marking/` | Marking animals in heat and with health issues as done (options 1, 2, 3, 4, 4.1) | December 2026 |
+
+### Action marking: links
+
+Add these to the end of the session URL:
+
+- `#o=4.1&l=heat`, `#o=2&l=heat` (use `l=health` for the Health list)
+- No hash: menu with all options
+- `&net=offline` or `&net=error` to show the offline and failure states
+- Reload the page to reset the data
+
+## Adding a session
+
+1. Create a new folder named `YYYY-MM-topic/` with its `index.html`.
+2. Add a link to it in the root `index.html` and a row in the table above.
+
+The prototypes contain example data only. No real farm or animal data belongs in this repository.
