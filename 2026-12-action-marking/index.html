@@ -247,6 +247,7 @@
 <template v-if="f.iInsem"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4.5l5 5M15.5 3.5a2.1 2.1 0 013 0l2 2a2.1 2.1 0 010 3L18 11l-5-5z"/><path d="M14 7.5L5 16.5V19h2.5l9-9"/></svg></template>
 <template v-if="f.iTrash"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></template>
 <template v-if="f.iCheck"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></template>
+<template v-if="f.iCheck2"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7.5l3 3 6-6.5"/><path d="M4.5 14.5L9 19 19.5 8"/></svg></template>
 <template v-if="f.iEye"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></template>
 <template v-if="f.iEyeOff"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10.8 10.8 0 0112 5c6.5 0 10 7 10 7a17 17 0 01-3.2 4M6.6 6.6C3.7 8.4 2 12 2 12s3.5 7 10 7a9.7 9.7 0 005.4-1.6M9.9 9.9a3 3 0 004.2 4.2"/></svg></template>
 <template v-if="f.iHealth"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M12 10.5v6M9 13.5h6"/></svg></template>
@@ -267,7 +268,7 @@
 </div>
 
 <template v-if="showBar">
-<div style="flex: none; background: #ffffff; border-top: 1px solid #dcdcda; box-shadow: 0 -4px 24px #181b5b1a; z-index: 3">
+<div :style="barWrapStyle">
 <template v-if="barSimple">
 <div style="display: flex; align-items: stretch; height: 52px">
 <template v-if="barActions"><button aria-label="Clear selection" @click="clearSel" style="width: 52px; flex: none; display: flex; align-items: center; justify-content: center; border: 0; padding: 0; background: #121672; color: #f7f7f7; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></template>
@@ -295,6 +296,7 @@
 <template v-if="f.iInsem"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4.5l5 5M15.5 3.5a2.1 2.1 0 013 0l2 2a2.1 2.1 0 010 3L18 11l-5-5z"/><path d="M14 7.5L5 16.5V19h2.5l9-9"/></svg></template>
 <template v-if="f.iTrash"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></template>
 <template v-if="f.iCheck"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></template>
+<template v-if="f.iCheck2"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7.5l3 3 6-6.5"/><path d="M4.5 14.5L9 19 19.5 8"/></svg></template>
 <template v-if="f.iEye"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></template>
 <template v-if="f.iEyeOff"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10.8 10.8 0 0112 5c6.5 0 10 7 10 7a17 17 0 01-3.2 4M6.6 6.6C3.7 8.4 2 12 2 12s3.5 7 10 7a9.7 9.7 0 005.4-1.6M9.9 9.9a3 3 0 004.2 4.2"/></svg></template>
 <template v-if="f.iHealth"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M12 10.5v6M9 13.5h6"/></svg></template>
@@ -321,9 +323,11 @@
 </div>
 </template>
 
+<template v-if="showPager">
 <div style="flex: none; display: flex; align-items: center; justify-content: space-between; height: 52px; padding: 0 20px 8px; background: #ffffff; border-top: 1px solid #dcdcda; color: #171c8f; font-size: 14px">
 <span>‹</span><span style="width: 32px; height: 32px; border-radius: 4px; background: #171c8f; color: #ffffff; display: flex; align-items: center; justify-content: center; font-weight: 700">1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>›</span>
 </div>
+</template>
 
 <template v-if="menuOpen">
 <button aria-label="Close menu" @click="closeMenu" style="position: absolute; inset: 0; background: transparent; border: 0; z-index: 5; cursor: default"></button>
@@ -485,17 +489,17 @@ class Component extends DCLogic {
   segs(ids, s, seg) {
     const c = this.cfg(), heat = this.lst() === 'heat', one = ids.length === 1;
     const lab = (t) => one ? t + ' ' + ids[0] : t + ' (' + ids.length + ')';
-    const ic = (k) => ({ iInsem: k === 'insem', iTrash: k === 'trash', iCheck: k === 'check', iEye: k === 'eye', iEyeOff: k === 'eyeoff', iHealth: k === 'health', iUndo: k === 'undo' });
+    const ic = (k) => ({ iInsem: k === 'insem', iTrash: k === 'trash', iCheck: k === 'check', iCheck2: k === 'check2', iEye: k === 'eye', iEyeOff: k === 'eyeoff', iHealth: k === 'health', iUndo: k === 'undo' });
     const grey = 'background: #e3e4e5; color: #2c2f33; ', green = 'background: #1a771e; color: #ffffff; ', blue = 'background: #00aae8; color: #1b1c1e; ';
     const b = (label, run, style, k) => Object.assign({ label: lab(label), run, style: seg + style }, ic(k));
-    const ign = b('Ignore', () => this.apply(ids, 'ignored'), grey + 'flex: 1', 'trash');
+    const ign = b('Ignore', () => this.apply(ids, 'ignored'), grey + 'flex: 1', 'eyeoff');
     const undo = b('Back to To do', () => (one ? this.reset(ids[0]) : this.resetMany(ids)), grey + 'flex: 0 0 33.34%', 'undo');
     if (heat) {
       if (s === 'todo') return [ign, b(c.pLabel, () => this.apply(ids, 'inseminated'), green + 'flex: 2', 'insem')];
       return [undo];
     }
-    if (s === 'todo') return [ign, b('Mark as checked', () => this.apply(ids, 'checked'), blue + 'flex: 1', 'eye'), b('Mark as done', () => this.apply(ids, 'done'), green + 'flex: 1', 'health')];
-    if (s === 'checked') return [ign, b('Remove checked', () => (one ? this.reset(ids[0]) : this.resetMany(ids)), grey + 'flex: 1; border-left: 1px solid #c9cacc', 'eyeoff'), b('Mark as done', () => this.apply(ids, 'done'), green + 'flex: 1', 'health')];
+    if (s === 'todo') return [ign, b('Mark as checked', () => this.apply(ids, 'checked'), blue + 'flex: 1', 'check2'), b('Mark as done', () => this.apply(ids, 'done'), green + 'flex: 1', 'health')];
+    if (s === 'checked') return [ign, b('Remove checked', () => (one ? this.reset(ids[0]) : this.resetMany(ids)), grey + 'flex: 1; border-left: 1px solid #c9cacc', 'undo'), b('Mark as done', () => this.apply(ids, 'done'), green + 'flex: 1', 'health')];
     return [undo];
   }
   emptyF() { return { groups: [], calving: [], from: '', to: '' }; }
@@ -667,6 +671,7 @@ class Component extends DCLogic {
     const fChip = (g, k) => { const on = dr[k].indexOf(g) >= 0; return { label: g, on, toggle: () => this.draftToggle(k, g), style: 'height: 40px; padding: 0 16px; border-radius: 999px; font-size: 16px; cursor: pointer; ' + (on ? 'background: #e9eaf6; border: 2px solid #171c8f; color: #171c8f' : 'background: #ffffff; border: 1px solid #dcdcda; color: #2c2f33') }; };
     const slideMode = this.props.bulk === 'Slide';
     const barH = fam4 ? (o === '4.1' && n > 0 ? (slideMode ? 182 : 106) : 53) : 0;
+    const pager = o !== '4.1', pagerH = pager ? 61 : 0, safe = pager ? '' : ' + env(safe-area-inset-bottom)';
     const selIds = Object.keys(sel);
     let agg = 'todo';
     if (selIds.length) {
@@ -721,7 +726,7 @@ class Component extends DCLogic {
       tableBtnStyle: viewBtn(this.state.view === 'table'), cardBtnStyle: viewBtn(this.state.view === 'cards'),
       bannerText: "Can't select animals with a different status",
       menuOpen: this.state.menu !== null, closeMenu: () => this.setState({ menu: null }),
-      showBar: fam4, barSimple: o === '4' || n === 0, barSlide: o === '4.1' && n > 0 && slideMode, barTap: o === '4.1' && n > 0 && !slideMode, bulkFoot, statusChips, showStatusChips: o !== '1', showDuration: false, barActions: o === '4' && n > 0,
+      showPager: pager, barWrapStyle: 'flex: none; background: #ffffff; border-top: 1px solid #dcdcda; box-shadow: 0 -4px 24px #181b5b1a; z-index: 3' + (pager ? '' : '; padding-bottom: env(safe-area-inset-bottom)'), showBar: fam4, barSimple: o === '4' || n === 0, barSlide: o === '4.1' && n > 0 && slideMode, barTap: o === '4.1' && n > 0 && !slideMode, bulkFoot, statusChips, showStatusChips: o !== '1', showDuration: false, barActions: o === '4' && n > 0,
       barLabel: n === 0 ? 'No animals selected' : n + (n === 1 ? ' animal' : ' animals') + ' selected',
       barLabelStyle: 'flex: 1; display: flex; align-items: center; padding: 0 ' + (n > 0 && o === '4' ? '4px' : '16px') + '; font-size: 14px; ' + (n > 0 && o === '4' ? 'background: #121672; color: #f7f7f7' : 'color: #2c2f33'),
       slideDownP: (e) => this.slideDown('p', e), slideDownS: (e) => this.slideDown('s', e), slideMove: (e) => this.slideMove(e), slideUp: () => this.slideUp(),
@@ -730,7 +735,7 @@ class Component extends DCLogic {
       hintText: isHeat ? 'Swipe left: inseminated · Swipe right: ignore · Hold: select' : 'Swipe left: done · Swipe right: checked · Hold: select',
       hintStyle: 'position: absolute; left: 24px; right: 24px; bottom: 64px; padding: 8px 12px; border-radius: 999px; background: rgba(44,47,51,0.88); color: #ffffff; font-size: 12px; text-align: center; z-index: 8; pointer-events: none',
       hasToast: !!t, toastOk: light && tk === 'success', toastErr: light && tk === 'error', toastBtnStyle: light ? 'height: 40px; padding: 0 8px; border: 0; background: transparent; color: ' + TL[2] + '; font-size: 14px; font-weight: 700; text-decoration: underline; cursor: pointer' : 'height: 40px; padding: 0 8px; border: 0; border-left: 1px solid rgba(255,255,255,0.4); background: transparent; color: #ffffff; font-size: 14px; font-weight: 700; cursor: pointer', toastText: t ? t.text : '', toastHasAction: !!(t && t.action), toastAction: t ? t.action : '', toastRun: () => { if (t && t.run) t.run(); },
-      toastStyle: 'position: absolute; left: 8px; right: 8px; bottom: ' + (52 + barH + 8) + 'px; display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 4px 8px 4px 16px; box-sizing: border-box; border-radius: 4px; box-shadow: 0 4px 12px #181b5b24, 0 1px 4px #181b5b0a; z-index: 9; color: ' + (light ? TL[1] : '#ffffff') + '; background: ' + toastBg
+      toastStyle: 'position: absolute; left: 8px; right: 8px; bottom: calc(' + (pagerH + barH + 12) + 'px' + safe + '); display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 4px 8px 4px 16px; box-sizing: border-box; border-radius: 4px; box-shadow: 0 4px 12px #181b5b24, 0 1px 4px #181b5b0a; z-index: 9; color: ' + (light ? TL[1] : '#ffffff') + '; background: ' + toastBg
     };
   }
 }
