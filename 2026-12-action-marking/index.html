@@ -498,8 +498,8 @@ class Component extends DCLogic {
       if (s === 'todo') return [ign, b(c.pLabel, () => this.apply(ids, 'inseminated'), green + 'flex: 2', 'insem')];
       return [undo];
     }
-    if (s === 'todo') return [ign, b('Mark as checked', () => this.apply(ids, 'checked'), blue + 'flex: 1', 'check2'), b('Mark as done', () => this.apply(ids, 'done'), green + 'flex: 1', 'health')];
-    if (s === 'checked') return [ign, b('Remove checked', () => (one ? this.reset(ids[0]) : this.resetMany(ids)), grey + 'flex: 1; border-left: 1px solid #c9cacc', 'undo'), b('Mark as done', () => this.apply(ids, 'done'), green + 'flex: 1', 'health')];
+    if (s === 'todo') return [b('Mark as checked', () => this.apply(ids, 'checked'), blue + 'flex: 1', 'check2'), b('Mark as done', () => this.apply(ids, 'done'), green + 'flex: 1', 'health')];
+    if (s === 'checked') return [b('Remove checked', () => (one ? this.reset(ids[0]) : this.resetMany(ids)), grey + 'flex: 0 0 33.34%', 'undo'), b('Mark as done', () => this.apply(ids, 'done'), green + 'flex: 1', 'health')];
     return [undo];
   }
   emptyF() { return { groups: [], calving: [], from: '', to: '' }; }
