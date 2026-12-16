@@ -378,67 +378,74 @@
 <div style="background: #121672; padding-top: env(safe-area-inset-top); flex: none">
 <div style="display: flex; align-items: center; gap: 4px; min-height: 60px; padding: 0 8px">
 <button aria-label="Back to list" @click="closeDetail" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; background: transparent; border: 0; color: #f7f7f7; padding: 0; cursor: pointer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></button>
-<div style="flex: 1; padding-left: 4px; font-size: 18px; line-height: 26px; font-weight: 700; color: #f7f7f7">Animal {{d.vid}}</div>
+<div style="flex: 1; min-width: 0; padding-left: 4px; color: #f7f7f7"><div style="font-size: 18px; line-height: 26px; font-weight: 700">{{d.vid}}</div><div style="display: inline-flex; align-items: center; gap: 4px; font-size: 14px; line-height: 18px; opacity: 0.85"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3.2 3.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg>Default group</div></div>
+<span style="width: 44px; height: 48px; display: flex; align-items: center; justify-content: center; color: #f7f7f7"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+<span style="width: 36px; height: 48px; display: flex; align-items: center; justify-content: center; color: #f7f7f7"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="12" cy="19" r="1.2" fill="currentColor"/></svg></span>
 </div>
 </div>
-<div style="flex: 1; overflow-y: auto; scrollbar-width: none; padding-bottom: calc(24px + env(safe-area-inset-bottom))">
-<div style="background: #ffffff; border-bottom: 1px solid #dcdcda; padding: 16px">
-<div style="display: flex; align-items: center; gap: 8px">
-<span style="font-size: 24px; line-height: 32px; font-weight: 700; font-variant-numeric: tabular-nums">{{d.vid}}</span>
-<span style="font-size: 16px; line-height: 24px; font-weight: 500; color: #63666a">{{d.kind}}</span>
-<span style="flex: 1"></span>
-<span :style="d.tagStyle">{{d.tag}}</span>
+<div style="flex: 1; overflow-y: auto; scrollbar-width: none; padding-bottom: env(safe-area-inset-bottom)">
+<div style="background: #121672; padding: 8px 12px 12px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 16px 4px; background: #ffffff; border-radius: 4px 4px 0 0"><span style="font-size: 18px; line-height: 24px; font-weight: 700">{{d.heroTitle}}</span><span :style="d.heroTagStyle">{{d.heroTag}}</span></div>
+<template v-if="d.isHeat"><div style="display: flex; justify-content: space-between; gap: 12px; padding: 4px 16px; font-size: 16px; line-height: 24px; background: #ffffff"><span style="color: #63666a">Started</span><span style="font-weight: 700">{{d.started}}</span></div><div style="display: flex; justify-content: space-between; gap: 12px; padding: 4px 16px; font-size: 16px; line-height: 24px; background: #ffffff"><span style="color: #63666a">Intensity</span><span style="font-weight: 700">{{d.intensityText}}</span></div><div style="display: flex; justify-content: space-between; gap: 12px; padding: 4px 16px; font-size: 16px; line-height: 24px; background: #ffffff; padding-bottom: 16px; border-radius: 0 0 4px 4px"><span style="color: #63666a">AI window</span><span style="font-weight: 700">end in 22 hours</span></div></template>
+<template v-if="d.isHealth"><div style="display: flex; justify-content: space-between; gap: 12px; padding: 4px 16px; font-size: 16px; line-height: 24px; background: #ffffff"><span style="color: #63666a">Duration</span><span style="font-weight: 700">{{d.duration}}</span></div><div style="display: flex; justify-content: space-between; gap: 12px; padding: 4px 16px; font-size: 16px; line-height: 24px; background: #ffffff"><span style="color: #63666a">Current health</span><span style="font-weight: 700; color: #c30000">{{d.healthNum}}</span></div><div style="display: flex; justify-content: space-between; gap: 12px; padding: 4px 16px; font-size: 16px; line-height: 24px; background: #ffffff; padding-bottom: 16px; border-radius: 0 0 4px 4px"><span style="color: #63666a">Previous event</span><span style="font-weight: 700">None</span></div></template>
+<div style="display: flex; justify-content: center; gap: 8px; padding-top: 12px" aria-hidden="true"><span style="width: 20px; height: 8px; border-radius: 4px; background: #f7f7f7"></span><span style="width: 8px; height: 8px; border-radius: 50%; background: #4d51b2"></span><span style="width: 8px; height: 8px; border-radius: 50%; background: #4d51b2"></span></div>
 </div>
-<div style="display: grid; grid-template-columns: 120px 1fr; column-gap: 12px; row-gap: 4px; font-size: 16px; line-height: 24px; font-variant-numeric: tabular-nums; margin-top: 16px">
-<span style="font-weight: 500; white-space: nowrap">Group</span><span style="font-weight: 700">Default group</span><span style="font-weight: 500; white-space: nowrap">Breed</span><span style="font-weight: 700">Holstein</span><span style="font-weight: 500; white-space: nowrap">Lactation</span><span style="font-weight: 700">{{d.lact}}</span><span style="font-weight: 500; white-space: nowrap">Days in milk</span><span style="font-weight: 700">{{d.dim}}</span>
+<div style="background: #f7f7f7; padding: 0 12px 24px">
+<h2 style="margin: 0; padding: 24px 8px 12px; font-size: 20px; line-height: 28px; font-weight: 700; color: #2c2f33">Activities</h2>
+<div style="background: #ffffff; border-radius: 4px; box-shadow: 0 1px 4px #1a2f4d0a, 0 2px 4px #181b5b1a; padding: 12px 12px 8px; display: grid; gap: 12px">
+<div style="display: flex; align-items: center; justify-content: space-between; font-size: 16px; font-weight: 700"><span>7 days view</span><span style="display: inline-flex; align-items: center; gap: 4px; height: 36px; padding: 0 12px; border-radius: 4px; border: 1px solid #7e81c7; background: #ffffff; color: #171c8f; font-family: inherit; font-size: 14px; line-height: 18px; font-weight: 700; justify-self: start"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>30 days</span></div>
+<div style="display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 -12px; padding: 0 12px"><span style="flex: none; display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 999px; background: #8aaf4b; color: #202225; font-size: 16px; line-height: 24px; font-weight: 500">Heat intensity</span><span style="flex: none; display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 999px; background: #ce0000; color: #ffffff; font-size: 16px; line-height: 24px; font-weight: 500">Health index</span><span style="flex: none; display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 999px; background: #b933ad; color: #ffffff; font-size: 16px; line-height: 24px; font-weight: 500">Rumination</span><span style="flex: none; display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 999px; background: #051743; color: #ffffff; font-size: 16px; line-height: 24px; font-weight: 500">Feeding</span></div>
+<svg viewBox="0 0 320 150" style="width: 100%; height: auto; display: block" aria-hidden="true">
+<g stroke="#e3e4e5" stroke-width="1"><path d="M28 12H292M28 46H292M28 80H292M28 114H292"/></g>
+<g font-size="10" fill="#63666a" font-family="inherit"><text x="4" y="15">24h</text><text x="4" y="49">18h</text><text x="4" y="83">12h</text><text x="4" y="117">6h</text><text x="296" y="15">100%</text><text x="296" y="49">75%</text><text x="296" y="83">50%</text><text x="296" y="117">25%</text><text x="24" y="142">15</text><text x="68" y="142">16</text><text x="112" y="142">17</text><text x="156" y="142">18</text><text x="200" y="142">19</text><text x="244" y="142">20</text><text x="284" y="142">21</text></g>
+<g fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path stroke="#ce0000" d="M28 24L72 28L116 28L160 25L204 25L248 108L292 104"/><path stroke="#8aaf4b" d="M28 120L72 122L116 110L160 104L204 114L248 34L292 28"/><path stroke="#b933ad" d="M28 96L72 98L116 90L160 90L204 88L248 108L292 110"/><path stroke="#051743" d="M28 114L72 110L116 116L160 118L204 116L248 122L292 130"/></g>
+<circle cx="292" cy="28" r="3" fill="#8aaf4b"/><circle cx="292" cy="104" r="3" fill="#ce0000"/><circle cx="292" cy="130" r="3" fill="#051743"/>
+</svg>
 </div>
 </div>
 <template v-if="d.isHeat">
-<div style="background: #ffffff; border-top: 1px solid #dcdcda; border-bottom: 1px solid #dcdcda; padding: 16px; margin-top: 8px">
-<div style="font-size: 18px; line-height: 26px; font-weight: 700; margin: 0 0 12px">Current heat</div>
-<div style="display: grid; grid-template-columns: 120px 1fr; column-gap: 12px; row-gap: 4px; font-size: 16px; line-height: 24px; font-variant-numeric: tabular-nums">
-<span style="font-weight: 500; white-space: nowrap">Started</span><span style="font-weight: 700">{{d.started}}</span><span style="font-weight: 500; white-space: nowrap">Intensity</span><span style="font-weight: 700">{{d.intensityText}}</span><span style="font-weight: 500; white-space: nowrap">Best time for AI</span><span style="font-weight: 700">Next 6 hours</span>
-</div>
-<div style="position: relative; height: 36px; margin-top: 4px" aria-hidden="true">
+<section style="background: #2e7d32; padding: 0 12px 16px">
+<h2 style="margin: 0; padding: 16px 8px 12px; font-size: 20px; line-height: 28px; font-weight: 700; color: #f7f7f7">Current AI window</h2>
+<div style="background: #ffffff; border-radius: 4px; box-shadow: 0 1px 4px #1a2f4d0a, 0 2px 4px #181b5b1a; padding: 12px 16px; display: grid; gap: 8px">
+<p style="margin: 0; display: grid; gap: 2px; font-size: 16px; line-height: 24px"><strong>AI window will end in 22 hours</strong><span style="color: #63666a; font-size: 14px; line-height: 20px">Optimal AI window is now</span></p>
+<div style="display: grid; grid-template-columns: 104px 1fr; row-gap: 8px; font-size: 16px; line-height: 24px"><span style="color: #63666a">Started</span><span style="font-weight: 700">{{d.started}}</span><span style="color: #63666a">Intensity</span><span style="font-weight: 700">{{d.intensityText}}</span></div>
+<div>
+<div style="position: relative; height: 36px" aria-hidden="true">
 <div style="position: absolute; left: 0; width: 21%; top: 14px; height: 8px; background: #aad561"></div>
 <div style="position: absolute; left: 21%; right: 0; top: 13px; height: 10px; background: #8aaf4b"></div>
 <div style="position: absolute; left: 37.7%; width: 45.6%; top: 11px; height: 14px; background: #75953e"></div>
 <div :style="d.markerStyle"><span style="position: absolute; left: -4px; top: -1px; border: 5px solid transparent; border-top-color: #202225"></span><span style="position: absolute; left: -4px; bottom: -1px; border: 5px solid transparent; border-bottom-color: #202225"></span></div>
 </div>
+<div style="display: flex; justify-content: space-between; font-size: 12px; color: #63666a"><span>24 h ago</span><span>+24 h</span></div>
 </div>
-<div style="background: #ffffff; border-top: 1px solid #dcdcda; border-bottom: 1px solid #dcdcda; padding: 16px; margin-top: 8px">
-<div style="font-size: 18px; line-height: 26px; font-weight: 700; margin: 0 0 12px">Reproduction</div>
-<div style="display: grid; grid-template-columns: 120px 1fr; column-gap: 12px; row-gap: 4px; font-size: 16px; line-height: 24px; font-variant-numeric: tabular-nums">
-<span style="font-weight: 500; white-space: nowrap">Last AI</span><span style="font-weight: 700">{{d.lastAI}}</span><span style="font-weight: 500; white-space: nowrap">Previous heat</span><span style="font-weight: 700">{{d.prev}}</span><span style="font-weight: 500; white-space: nowrap">Last calving</span><span style="font-weight: 700">{{d.calving}}</span><span style="font-weight: 500; white-space: nowrap">Status</span><span style="font-weight: 700">Open</span>
+<span style="display: inline-flex; align-items: center; gap: 4px; height: 36px; padding: 0 12px; border-radius: 4px; border: 1px solid #7e81c7; background: #ffffff; color: #171c8f; font-family: inherit; font-size: 14px; line-height: 18px; font-weight: 700; justify-self: start">Record insemination</span>
 </div>
-</div>
+</section>
 </template>
 <template v-if="d.isHealth">
-<div style="background: #ffffff; border-top: 1px solid #dcdcda; border-bottom: 1px solid #dcdcda; padding: 16px; margin-top: 8px">
-<div style="font-size: 18px; line-height: 26px; font-weight: 700; margin: 0 0 12px">Current health issue</div>
-<div style="display: grid; grid-template-columns: 120px 1fr; column-gap: 12px; row-gap: 4px; font-size: 16px; line-height: 24px; font-variant-numeric: tabular-nums">
-<span style="font-weight: 500; white-space: nowrap">Started</span><span style="font-weight: 700">{{d.started}}</span><span style="font-weight: 500">Health</span><span style="font-weight: 700; color: #c30000">{{d.healthNum}}</span>
+<section style="background: #ce0000; padding: 0 12px 16px">
+<h2 style="margin: 0; padding: 16px 8px 12px; font-size: 20px; line-height: 28px; font-weight: 700; color: #f7f7f7">Ongoing health event</h2>
+<div style="background: #ffffff; border-radius: 4px; box-shadow: 0 1px 4px #1a2f4d0a, 0 2px 4px #181b5b1a; padding: 12px 16px; display: grid; gap: 8px">
+<div style="display: grid; grid-template-columns: 104px 1fr; row-gap: 8px; font-size: 16px; line-height: 24px"><span style="color: #63666a">Started</span><span style="font-weight: 700">{{d.started}}</span><span style="color: #63666a">Health</span><span style="font-weight: 700; color: #c30000">{{d.healthNum}}</span></div>
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; gap: 4px"><template v-for="c in d.chips"><span :style="c.style"><span :style="c.dot"></span>{{c.label}}</span></template></div>
+<div style="flex: none; width: 96px; height: 44px; display: flex; align-items: flex-end; gap: 2px" aria-hidden="true"><template v-for="b in d.bars"><div :style="b.s"></div></template></div>
 </div>
-<div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-top: 12px">
-<div style="flex: 1; min-width: 0; display: flex; flex-wrap: wrap; gap: 4px">
-<template v-for="c in d.chips"><span :style="c.style"><span :style="c.dot"></span>{{c.label}}</span></template>
+<span style="display: inline-flex; align-items: center; gap: 4px; height: 36px; padding: 0 12px; border-radius: 4px; border: 1px solid #7e81c7; background: #ffffff; color: #171c8f; font-family: inherit; font-size: 14px; line-height: 18px; font-weight: 700; justify-self: start">Record treatment</span>
 </div>
-<div style="flex: none; width: 96px; height: 44px; display: flex; align-items: flex-end; gap: 2px" aria-hidden="true">
-<template v-for="b in d.bars"><div :style="b.s"></div></template>
-</div>
-</div>
-</div>
+</section>
 </template>
-<div style="background: #ffffff; border-top: 1px solid #dcdcda; border-bottom: 1px solid #dcdcda; padding: 16px; margin-top: 8px">
-<div style="font-size: 18px; line-height: 26px; font-weight: 700; margin: 0 0 12px">Recent events</div>
-<template v-for="ev in d.events">
-<div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid #dcdcda; font-size: 16px; line-height: 24px"><span style="font-weight: 500">{{ev.t}}</span><span style="color: #63666a; white-space: nowrap">{{ev.w}}</span></div>
-</template>
+<div style="background: #f7f7f7; padding: 0 12px 24px">
+<h2 style="margin: 0; padding: 24px 8px 12px; font-size: 20px; line-height: 28px; font-weight: 700; color: #2c2f33">History</h2>
+<div style="background: #ffffff; border-radius: 4px; box-shadow: 0 1px 4px #1a2f4d0a, 0 2px 4px #181b5b1a; overflow: hidden">
+<template v-for="ev in d.events"><div style="display: flex; align-items: center; gap: 12px; min-height: 56px; box-sizing: border-box; padding: 8px 16px; border-bottom: 1px solid #dcdcda"><span :style="ev.dot"></span><div style="flex: 1; min-width: 0"><div style="font-size: 16px; line-height: 24px">{{ev.t}}</div><div style="font-size: 14px; line-height: 18px; color: #63666a">{{ev.w}}</div></div></div></template>
 </div>
-<div style="background: #ffffff; border-top: 1px solid #dcdcda; border-bottom: 1px solid #dcdcda; padding: 16px; margin-top: 8px">
-<div style="font-size: 18px; line-height: 26px; font-weight: 700; margin: 0 0 12px">Tag</div>
-<div style="display: grid; grid-template-columns: 120px 1fr; column-gap: 12px; row-gap: 4px; font-size: 16px; line-height: 24px; font-variant-numeric: tabular-nums">
-<span style="font-weight: 500; white-space: nowrap">Tag number</span><span style="font-weight: 700">{{d.tagNo}}</span><span style="font-weight: 500; white-space: nowrap">Battery</span><span style="font-weight: 700">Good</span><span style="font-weight: 500; white-space: nowrap">Last sync</span><span style="font-weight: 700">12 min ago</span>
+<span style="display: inline-flex; align-items: center; gap: 4px; height: 36px; padding: 0 12px; border-radius: 4px; border: 1px solid #7e81c7; background: #ffffff; color: #171c8f; font-family: inherit; font-size: 14px; line-height: 18px; font-weight: 700; justify-self: start; margin-top: 12px">More<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+</div>
+<div style="background: #f7f7f7; padding: 0 12px 24px">
+<h2 style="margin: 0; padding: 24px 8px 12px; font-size: 20px; line-height: 28px; font-weight: 700; color: #2c2f33">Animal details</h2>
+<div style="background: #ffffff; border-radius: 4px; box-shadow: 0 1px 4px #1a2f4d0a, 0 2px 4px #181b5b1a; overflow: hidden">
+<template v-for="r in d.info"><div style="display: flex; align-items: center; gap: 12px; min-height: 56px; box-sizing: border-box; padding: 8px 16px; border-bottom: 1px solid #dcdcda"><div style="flex: 1; min-width: 0"><div style="font-size: 16px; line-height: 24px">{{r.l}}</div></div><span style="font-size: 16px; text-align: right">{{r.v}}</span></div></template>
 </div>
 </div>
 </div>
@@ -855,7 +862,10 @@ class Component extends DCLogic {
       vTableStyle: 'width: 32px; height: 40px; display: flex; align-items: center; justify-content: center; padding: 0; border: 0; background: transparent; cursor: pointer; color: ' + (this.state.view === 'table' ? '#171c8f' : '#adaeae'), vCardStyle: 'width: 32px; height: 40px; display: flex; align-items: center; justify-content: center; padding: 0; border: 0; background: transparent; cursor: pointer; color: ' + (this.state.view === 'table' ? '#adaeae' : '#171c8f'),
       cols: [['VID', 'vid', 'vidDesc', 'width: 64px'], ['Started', 'duration', 'durationDesc', 'width: 110px'], ['Status', 'status', 'statusDesc', 'flex: 1']].map(([label, k1, k2, w]) => { const so = (this.state.flt || {}).sort || 'duration', act = so === k1 || so === k2; return { label, aria: 'Sort by ' + label, up: so === k1, down: so === k2, run: () => this.setState({ flt: Object.assign({}, this.state.flt || this.emptyF(), { sort: so === k1 ? k2 : k1 }) }), style: 'display: inline-flex; align-items: center; gap: 2px; height: 44px; padding: 0; border: 0; background: transparent; font-family: inherit; font-size: 13px; text-align: left; cursor: pointer; ' + w + '; color: ' + (act ? '#171c8f; font-weight: 700' : '#63666a') }; }),
       detailOpen: !!this.state.detail && animals.some((a) => a.vid === this.state.detail), closeDetail: () => this.setState({ detail: null }),
-      d: (() => { const a = animals.find((x) => x.vid === this.state.detail); if (!a) return {}; const n = Number(a.vid); return Object.assign({}, a, { lact: a.kind === 'Heifer' ? '0' : String(1 + n % 4), dim: a.kind === 'Heifer' ? '\u2014' : String(60 + n % 140), tagNo: 'SN ' + (480000 + n * 7), events: isHeat ? [{ t: 'Heat detected', w: a.started }, { t: 'Heat', w: a.prev }, { t: 'Insemination', w: a.lastAI }, { t: 'Calving', w: a.calving }].filter((e) => e.w && e.w !== '\u2014') : [{ t: 'Health alert', w: a.started }, { t: 'Rumination drop', w: '1 day ago' }, { t: 'Heat', w: '16 days ago' }] }); })(),
+      d: (() => { const a = animals.find((x) => x.vid === this.state.detail); if (!a) return {}; const n = Number(a.vid), dot = (c) => 'flex: none; width: 32px; height: 32px; border-radius: 50%; background: ' + c, tg = 'display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 4px; font-size: 12px; line-height: 14px; font-weight: 500; white-space: nowrap; ';
+        return Object.assign({}, a, { heroTitle: isHeat ? 'Heat' : 'Health', heroTag: isHeat ? 'In heat' : 'Event ongoing', heroTagStyle: tg + (isHeat ? 'background: #8aaf4b; color: #202225' : 'background: #fddbdb; color: #8e0f0f'), duration: String(a.started).replace(' ago', ''),
+          events: isHeat ? [{ t: 'Heat detected', w: '15 Dec 2026 (a day ago)', dot: dot('#8aaf4b') }, { t: 'Insemination', w: '24 Nov 2026 (22 days ago)', dot: dot('#ff8800') }, { t: 'Lactation status changed', w: '7 Nov 2026 (39 days ago)', dot: dot('#20c997') }] : [{ t: 'Health alert', w: '16 Dec 2026 (today)', dot: dot('#ce0000') }, { t: 'Heat detected', w: '30 Nov 2026 (16 days ago)', dot: dot('#8aaf4b') }, { t: 'Lactation status changed', w: '7 Nov 2026 (39 days ago)', dot: dot('#20c997') }],
+          info: [['Group', 'Default group'], ['VID', a.vid], ['EID', String(982000123450000 + n)], ['LID', 'None'], ['Age', a.kind === 'Heifer' ? '14 months' : (3 + n % 6) + ' years'], ['Gender', 'Female'], ['Active tag', (0x84c5c000 + n).toString(16)]].map(([l, v]) => ({ l, v })) }); })(),
       title: c.title, tab: c.tab, count: o === '4.1' ? this.data().filter((d) => st[d.vid] !== 'ignored').length : animals.length, isHeat, isHealth: !isHeat,
       animals, cardView: !fam4 || this.state.view === 'cards', tableView: fam4 && this.state.view === 'table',
       selHeader: selMode, normalHeader: !selMode, showSelectIcon: !fam4, textBulk: selMode && o !== '2', iconBulk: selMode && o === '2',
