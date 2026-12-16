@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Animals in heat – prototype</title>
-<style>@font-face{font-family:'Frutiger Next Pro';src:url('../fonts/FrutigerNext-Regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:'Frutiger Next Pro';src:url('../fonts/FrutigerNext-Medium.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap}@font-face{font-family:'Frutiger Next Pro';src:url('../fonts/FrutigerNext-Bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}html,body{margin:0;height:100%;background:#121672;overscroll-behavior:none} #menu{font-family:'Segoe UI',Roboto,Arial,sans-serif;max-width:480px;margin:0 auto;min-height:100dvh;background:#f7f7f7;padding:24px 20px;box-sizing:border-box;color:#2c2f33} #menu h1{font-size:22px;margin:8px 0 4px} #menu p{color:#63666a;font-size:14px;margin:0 0 16px} #menu h2{font-size:16px;margin:20px 0 8px} #menu a{display:flex;align-items:center;min-height:52px;padding:0 16px;margin-bottom:8px;border-radius:8px;background:#fff;border:1px solid #dcdcda;color:#171c8f;font-weight:700;text-decoration:none}</style>
+<style>@keyframes lvToastIn{0%{transform:translateY(140px);opacity:0}60%{opacity:1}80%{transform:translateY(-6px)}100%{transform:translateY(0);opacity:1}}.lv-toast{animation:lvToastIn 360ms cubic-bezier(.2,.7,.2,1) both}@media (prefers-reduced-motion:reduce){.lv-toast{animation:none}}@font-face{font-family:'Frutiger Next Pro';src:url('../fonts/FrutigerNext-Regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:'Frutiger Next Pro';src:url('../fonts/FrutigerNext-Medium.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap}@font-face{font-family:'Frutiger Next Pro';src:url('../fonts/FrutigerNext-Bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}html,body{margin:0;height:100%;background:#121672;overscroll-behavior:none} #menu{font-family:'Segoe UI',Roboto,Arial,sans-serif;max-width:480px;margin:0 auto;min-height:100dvh;background:#f7f7f7;padding:24px 20px;box-sizing:border-box;color:#2c2f33} #menu h1{font-size:22px;margin:8px 0 4px} #menu p{color:#63666a;font-size:14px;margin:0 0 16px} #menu h2{font-size:16px;margin:20px 0 8px} #menu a{display:flex;align-items:center;min-height:52px;padding:0 16px;margin-bottom:8px;border-radius:8px;background:#fff;border:1px solid #dcdcda;color:#171c8f;font-weight:700;text-decoration:none}</style>
 <script>/**
 * vue v3.5.47
 * (c) 2018-present Yuxi (Evan) You and Vue contributors
@@ -366,7 +366,7 @@
 </template>
 
 <template v-if="hasToast">
-<div role="status" :style="toastStyle">
+<div role="status" class="lv-toast" :key="toastKey" :style="toastStyle">
 <template v-if="toastOk"><svg width="20" height="20" viewBox="0 0 24 24" fill="#43a047" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></template>
 <template v-if="toastErr"><svg width="20" height="20" viewBox="0 0 24 24" fill="#e20000" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 7v6M12 16.5v.01" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/></svg></template>
 <span style="flex: 1; font-size: 14px; line-height: 20px">{{toastText}}</span>
@@ -591,7 +591,7 @@ class Component extends DCLogic {
   }
   later(k, ms, fn) { clearTimeout(this.timers[k]); this.timers[k] = setTimeout(fn, ms); }
   say(toast) {
-    this.setState({ toast, hint: false });
+    this.setState({ toast, hint: false, toastKey: (this.state.toastKey || 0) + 1 });
     if (toast.kind === 'error') clearTimeout(this.timers.toast);
     else this.later('toast', 5000, () => this.setState({ toast: null }));
   }
@@ -876,6 +876,7 @@ class Component extends DCLogic {
           info: [['Group', 'Default group'], ['VID', a.vid], ['EID', String(982000123450000 + n)], ['LID', 'None'], ['Age', a.kind === 'Heifer' ? '14 months' : (3 + n % 6) + ' years'], ['Gender', 'Female'], ['Active tag', (0x84c5c000 + n).toString(16)]].map(([l, v]) => ({ l, v })) }); })(),
       filterBtnB: 'position: relative; width: 40px; height: 40px; flex: none; display: flex; align-items: center; justify-content: center; padding: 0; border-radius: 999px; cursor: pointer; color: #171c8f; ' + (fCount > 0 ? 'border: 1px solid #171c8f; background: #e9eaf6' : 'border: 1px solid #dcdcda; background: transparent'),
       selAllBtnStyle: 'display: inline-flex; align-items: center; gap: 4px; height: 36px; box-sizing: border-box; padding: 0 12px; border-radius: 4px; font-family: inherit; font-size: 14px; line-height: 18px; font-weight: 700; white-space: nowrap; cursor: pointer; ' + (allSelected ? 'border: 1px solid #7e81c7; background: #ffffff; color: #171c8f' : 'border: 1px solid #171c8f; background: #171c8f; color: #f7f7f7'),
+      toastKey: this.state.toastKey || 0,
       title: c.title, tab: c.tab, count: o === '4.1' ? this.data().filter((d) => st[d.vid] !== 'ignored').length : animals.length, isHeat, isHealth: !isHeat,
       animals, cardView: !fam4 || this.state.view === 'cards', tableView: fam4 && this.state.view === 'table',
       selHeader: selMode, normalHeader: !selMode, showSelectIcon: !fam4, textBulk: selMode && o !== '2', iconBulk: selMode && o === '2',
