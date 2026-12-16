@@ -745,7 +745,7 @@ class Component extends DCLogic {
       toTop: () => { if (o !== '4.1') return; const el = document.getElementById('lv-scroll'); if (el) el.scrollTo({ top: 0, behavior: 'smooth' }); },
       statusChipsB: chipDefs.map(([v, lbl]) => { const on = fOn.indexOf(v) >= 0; return { label: lbl, on, count: this.data().filter((d) => st[d.vid] === v).length, toggle: () => this.toggleChip(v), countStyle: 'font-weight: 400; color: #63666a', style: 'flex: none; display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 ' + (isHeat ? 16 : 8) + 'px; border-radius: 999px; font-family: inherit; font-size: 16px; line-height: 24px; font-weight: 500; white-space: nowrap; cursor: pointer; color: #171c8f; ' + (on ? 'background: #e9eaf6; border: 1px solid #171c8f' : 'background: transparent; border: 1px solid #dcdcda') }; }),
       viewToggleLabel: this.state.view === 'table' ? 'Switch to card view' : 'Switch to table view', toggleView: () => this.switchView(this.state.view === 'table' ? 'cards' : 'table'),
-      title: c.title, tab: c.tab, count: animals.length, isHeat, isHealth: !isHeat,
+      title: c.title, tab: c.tab, count: o === '4.1' ? this.data().filter((d) => st[d.vid] !== 'ignored').length : animals.length, isHeat, isHealth: !isHeat,
       animals, cardView: !fam4 || this.state.view === 'cards', tableView: fam4 && this.state.view === 'table',
       selHeader: selMode, normalHeader: !selMode, showSelectIcon: !fam4, textBulk: selMode && o !== '2', iconBulk: selMode && o === '2',
       showTabs: !selMode && o !== '4.1', showCounts: true, showChipFilters: false, showSelectAllRow: selMode, showViewRow: !selMode && o !== '4.1', showViewToggles: fam4,
@@ -801,6 +801,7 @@ class Component extends DCLogic {
     const { createApp, reactive, watchEffect } = Vue;
     const props = reactive({ option: h.get('o'), list: h.get('l') || 'heat', network: ({ offline: 'No connection', error: 'Server error' })[h.get('net')] || 'Online', bulk: h.get('bulk') || 'Tap' });
     const comp = new Component(props);
+    if (comp.opt() === '4.1') comp.state.chips = { heat: ['todo'], health: ['todo'] };
     comp.props = props; comp.state = reactive(comp.state);
     createApp({
       template: '#tpl',
