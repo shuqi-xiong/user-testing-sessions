@@ -75,12 +75,12 @@
 <div :style="headWrapStyle">
 <div style="display: flex; flex: none; height: 48px; font-size: 14px; line-height: 18px">
 <div style="flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; background: #ffffff; color: #171c8f; font-weight: 700; border-top: 3px solid #fce300">Action list<template v-if="showCounts"><span style="font-weight: 500">{{count}}</span></template></div>
-<div style="flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; background: #4d51b2; color: #f7f7f7; font-weight: 500; border-top: 3px solid transparent">{{tab}}<template v-if="showCounts"><span>1 239</span></template></div>
+<div style="flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; background: #4d51b2; color: #f7f7f7; font-weight: 500; border-top: 3px solid transparent">{{tab}}<template v-if="showCounts"><span>1239</span></template></div>
 </div>
 <div style="display: flex; align-items: center; gap: 8px; height: 56px; box-sizing: border-box; padding: 0 8px; background: #f7f7f7; border-bottom: 1px solid #dcdcda">
 <div role="group" aria-label="Task status" style="flex: 1; min-width: 0; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none">
 <template v-for="ch in statusChipsB">
-<button :aria-pressed="ch.on" @click="ch.toggle" :style="ch.style">{{ch.label}}</button>
+<button :aria-pressed="ch.on" @click="ch.toggle" :style="ch.style">{{ch.label}}<span :style="ch.countStyle">{{ch.count}}</span></button>
 </template>
 </div>
 <span aria-hidden="true" style="flex: none; width: 1px; height: 40px; background: #dcdcda"></span>
@@ -97,7 +97,7 @@
 <template v-if="showTabs">
 <div style="display: flex; flex: none; min-height: 48px; font-size: 14px; line-height: 18px">
 <div style="flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; background: #ffffff; color: #171c8f; font-weight: 700; border-top: 3px solid #fce300">Action list<template v-if="showCounts"><span style="font-weight: 500">{{count}}</span></template></div>
-<div style="flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; background: #4d51b2; color: #f7f7f7; font-weight: 500; border-top: 3px solid transparent">{{tab}}<template v-if="showCounts"><span>1 239</span></template></div>
+<div style="flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; background: #4d51b2; color: #f7f7f7; font-weight: 500; border-top: 3px solid transparent">{{tab}}<template v-if="showCounts"><span>1239</span></template></div>
 </div>
 </template>
 
@@ -743,7 +743,7 @@ class Component extends DCLogic {
       headWrapStyle: 'position: absolute; top: 0; left: 0; right: 0; transform: translateY(' + (this.state.collapsed ? '-100%' : '0') + '); visibility: ' + (this.state.collapsed ? 'hidden' : 'visible') + '; transition: transform 220ms ease, visibility 0s linear ' + (this.state.collapsed ? '220ms' : '0s'),
       onScroll: (e) => this.onScroll(e),
       toTop: () => { if (o !== '4.1') return; const el = document.getElementById('lv-scroll'); if (el) el.scrollTo({ top: 0, behavior: 'smooth' }); },
-      statusChipsB: chipDefs.map(([v, lbl]) => { const on = fOn.indexOf(v) >= 0; return { label: lbl, on, count: this.data().filter((d) => st[d.vid] === v).length, toggle: () => this.toggleChip(v), countStyle: 'font-weight: 400; color: #63666a', style: 'flex: none; display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 999px; font-family: inherit; font-size: 16px; line-height: 24px; font-weight: 500; white-space: nowrap; cursor: pointer; color: #171c8f; ' + (on ? 'background: #e9eaf6; border: 1px solid #171c8f' : 'background: transparent; border: 1px solid #dcdcda') }; }),
+      statusChipsB: chipDefs.map(([v, lbl]) => { const on = fOn.indexOf(v) >= 0; return { label: lbl, on, count: this.data().filter((d) => st[d.vid] === v).length, toggle: () => this.toggleChip(v), countStyle: 'font-weight: 400; color: #63666a', style: 'flex: none; display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 ' + (isHeat ? 16 : 8) + 'px; border-radius: 999px; font-family: inherit; font-size: 16px; line-height: 24px; font-weight: 500; white-space: nowrap; cursor: pointer; color: #171c8f; ' + (on ? 'background: #e9eaf6; border: 1px solid #171c8f' : 'background: transparent; border: 1px solid #dcdcda') }; }),
       viewToggleLabel: this.state.view === 'table' ? 'Switch to card view' : 'Switch to table view', toggleView: () => this.switchView(this.state.view === 'table' ? 'cards' : 'table'),
       title: c.title, tab: c.tab, count: animals.length, isHeat, isHealth: !isHeat,
       animals, cardView: !fam4 || this.state.view === 'cards', tableView: fam4 && this.state.view === 'table',
