@@ -208,10 +208,12 @@
 <span style="font-weight: 500; white-space: nowrap">Last calving</span><span style="font-weight: 700">{{a.calving}}</span>
 <span style="font-weight: 500; white-space: nowrap">Intensity</span><span style="font-weight: 700">{{a.intensityText}}</span>
 </div>
-<div style="position: relative; height: 36px; margin-top: 4px" aria-hidden="true">
-<div style="position: absolute; left: 0; width: 21%; top: 14px; height: 8px; background: #aad561"></div>
-<div style="position: absolute; left: 21%; right: 0; top: 13px; height: 10px; background: #8aaf4b"></div>
-<div style="position: absolute; left: 37.7%; width: 45.6%; top: 11px; height: 14px; background: #75953e"></div>
+<div style="position: relative; height: 50px; margin-top: 4px" aria-hidden="true">
+<div style="position: absolute; left: 0; width: 21%; top: 10px; height: 8px; background: #aad561"></div>
+<div style="position: absolute; left: 21%; right: 0; top: 9px; height: 10px; background: #8aaf4b"></div>
+<div style="position: absolute; left: 37.7%; width: 45.6%; top: 7px; height: 14px; background: #75953e"></div>
+<div style="position: absolute; left: 54%; width: 17%; top: 32px; height: 10px; background: #f48fb1"></div>
+<div style="position: absolute; left: 71%; right: 0; top: 30px; height: 14px; background: #ec407a"></div>
 <div :style="a.markerStyle"><span style="position: absolute; left: -4px; top: -1px; border: 5px solid transparent; border-top-color: #202225"></span><span style="position: absolute; left: -4px; bottom: -1px; border: 5px solid transparent; border-bottom-color: #202225"></span></div>
 </div>
 </template>
@@ -410,10 +412,12 @@
 <p style="margin: 0; display: grid; gap: 2px; font-size: 16px; line-height: 24px"><strong>AI window will end in 22 hours</strong><span style="color: #63666a; font-size: 14px; line-height: 20px">Optimal AI window is now</span></p>
 <div style="display: grid; grid-template-columns: 104px 1fr; row-gap: 8px; font-size: 16px; line-height: 24px"><span style="color: #63666a">Started</span><span style="font-weight: 700">{{d.started}}</span><span style="color: #63666a">Intensity</span><span style="font-weight: 700">{{d.intensityText}}</span></div>
 <div>
-<div style="position: relative; height: 36px" aria-hidden="true">
-<div style="position: absolute; left: 0; width: 21%; top: 14px; height: 8px; background: #aad561"></div>
-<div style="position: absolute; left: 21%; right: 0; top: 13px; height: 10px; background: #8aaf4b"></div>
-<div style="position: absolute; left: 37.7%; width: 45.6%; top: 11px; height: 14px; background: #75953e"></div>
+<div style="position: relative; height: 50px" aria-hidden="true">
+<div style="position: absolute; left: 0; width: 21%; top: 10px; height: 8px; background: #aad561"></div>
+<div style="position: absolute; left: 21%; right: 0; top: 9px; height: 10px; background: #8aaf4b"></div>
+<div style="position: absolute; left: 37.7%; width: 45.6%; top: 7px; height: 14px; background: #75953e"></div>
+<div style="position: absolute; left: 54%; width: 17%; top: 32px; height: 10px; background: #f48fb1"></div>
+<div style="position: absolute; left: 71%; right: 0; top: 30px; height: 14px; background: #ec407a"></div>
 <div :style="d.markerStyle"><span style="position: absolute; left: -4px; top: -1px; border: 5px solid transparent; border-top-color: #202225"></span><span style="position: absolute; left: -4px; bottom: -1px; border: 5px solid transparent; border-bottom-color: #202225"></span></div>
 </div>
 <div style="display: flex; justify-content: space-between; font-size: 12px; color: #63666a"><span>24 h ago</span><span>+24 h</span></div>
@@ -739,7 +743,7 @@ class Component extends DCLogic {
       checked: 'background: #00aae8; color: #1b1c1e', ignored: 'background: #f3f3f3; color: #63666a; box-shadow: inset 0 0 0 1px #dcdcda'
     };
     const LABEL = { todo: 'To do', inseminated: 'Inseminated', done: 'Done', checked: 'Checked', ignored: 'Ignored' };
-    const DOT = { Rumination: '#ff6319', Feeding: '#051743', Resting: '#cb971d' };
+    const DOT = { Rumination: '#b933ad', Feeding: '#0a3cb4', Resting: '#202225', Standing: '#ff6319', Activity: '#a5a000' };
     const btnBase = 'display: flex; align-items: center; justify-content: center; border: 0; padding: 0; cursor: pointer; ';
     const animals = this.visible().map((d) => {
       const id = d.vid, s = st[id], todo = s === 'todo', openish = todo || (!isHeat && s === 'checked');
@@ -794,8 +798,8 @@ class Component extends DCLogic {
         startedShort: String(d.started).replace(/ hours?/, ' h').replace(/ minutes?| min/, ' min'),
         rowVal: isHeat ? d.intensity + ' %' : d.health + ' %', rowValStyle: 'width: 86px; font-weight: 700; font-variant-numeric: tabular-nums' + (!isHeat && d.health < 30 ? '; color: #c30000' : ''),
         tagStyle: 'display: inline-flex; align-items: center; height: 26px; padding: 0 8px; border-radius: 4px; font-size: 14px; line-height: 18px; font-weight: 500; white-space: nowrap; ' + TAG[s],
-        markerStyle: 'position: absolute; top: 0; left: ' + d.marker + '%; width: 2px; height: 36px; margin-left: -1px; background: #202225',
-        chips: (d.chips || []).map((x) => { const drop = x !== 'Resting'; return { label: x, drop, style: 'display: inline-flex; align-items: center; gap: 4px; height: 20px; padding: 0 4px; border-radius: 4px; font-size: 12px; line-height: 14px; font-weight: 500; white-space: nowrap; ' + (drop ? 'background: #fddbdb; color: #8e0f0f' : 'background: #fff3e4; color: #9f5c0f'), dot: 'flex: none; width: 8px; height: 8px; border-radius: 999px; background: ' + DOT[x] }; }),
+        markerStyle: 'position: absolute; top: 0; left: ' + d.marker + '%; width: 2px; height: 50px; margin-left: -1px; background: #202225',
+        chips: ['Rumination', 'Feeding', 'Resting', 'Standing', 'Activity'].map((x) => { const on = (d.chips || []).indexOf(x) >= 0; return { label: x, drop: false, style: 'display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 6px; border-radius: 2px; font-size: 14px; line-height: 18px; font-weight: 400; white-space: nowrap; ' + (on ? 'background: #fddbdb; color: #c30000' : 'background: #efefef; color: #adaeae'), dot: 'flex: none; width: 8px; height: 8px; border-radius: 999px; background: ' + DOT[x] }; }),
         bars: (d.bars || []).map((h) => ({ s: 'flex: 1; height: ' + Math.round(h * 44 / 48) + 'px; background: #ea5c5c' })),
         showDots: o === '1' && !selMode, showCheck: selMode || (fam4 && this.state.view === 'cards'),
         boxStyle: 'width: 24px; height: 24px; box-sizing: border-box; border-radius: 4px; display: flex; align-items: center; justify-content: center; ' + (selected ? 'background: #171c8f; border: 2px solid #171c8f' : 'background: #ffffff; border: 2px solid #adaeae'),
