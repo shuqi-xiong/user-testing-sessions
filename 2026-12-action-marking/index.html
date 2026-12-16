@@ -86,6 +86,12 @@
 </template>
 </div>
 </div>
+<div style="display: flex; align-items: center; height: 40px; padding: 0 8px 0 16px; background: #f7f7f7; border-bottom: 1px solid #dcdcda; font-size: 14px; line-height: 18px">
+<span style="flex: 1; color: #2c2f33">{{shownText}}</span>
+<button :aria-label="sortAria" @click="openSort" style="height: 40px; padding: 0 8px; border: 0; background: transparent; font-family: inherit; font-size: 14px; line-height: 18px; font-weight: 500; color: #171c8f; cursor: pointer; display: inline-flex; align-items: center; gap: 4px">{{sortText}}<template v-if="sortUp"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4"/><path d="M5.5 10.5L12 4l6.5 6.5"/></svg></template><template v-if="sortDown"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16"/><path d="M5.5 13.5L12 20l6.5-6.5"/></svg></template></button>
+<button aria-label="Table view" :aria-pressed="tableView" @click="viewTable" :style="vTableStyle"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="1"/><path d="M4 10h16M4 14.5h16"/></svg></button>
+<button aria-label="Card view" :aria-pressed="cardView" @click="viewCards" :style="vCardStyle"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></svg></button>
+</div>
 </div>
 </div>
 </template>
@@ -146,13 +152,7 @@
 </template>
 
 <div id="lv-scroll" @scroll.passive="onScroll" style="flex: 1; overflow-y: auto; overflow-x: hidden; position: relative; scrollbar-width: none; -ms-overflow-style: none; overscroll-behavior: contain">
-<template v-if="collapsible"><div style="height: 104px"></div>
-<div style="display: flex; align-items: center; height: 40px; padding: 0 8px 0 16px; background: #f7f7f7; border-bottom: 1px solid #dcdcda; font-size: 14px; line-height: 18px">
-<span style="flex: 1; color: #2c2f33">{{shownText}}</span>
-<button :aria-label="sortAria" @click="openFilter" style="height: 40px; padding: 0 8px; border: 0; background: transparent; font-family: inherit; font-size: 14px; line-height: 18px; font-weight: 500; color: #171c8f; cursor: pointer">{{sortText}}</button>
-<button aria-label="Table view" :aria-pressed="tableView" @click="viewTable" :style="vTableStyle"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="1"/><path d="M4 10h16M4 14.5h16"/></svg></button>
-<button aria-label="Card view" :aria-pressed="cardView" @click="viewCards" :style="vCardStyle"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></svg></button>
-</div></template>
+<template v-if="collapsible"><div style="height: 144px"></div></template>
 <div :style="viewAnimStyle">
 <template v-if="tableView">
 <div style="display: flex; align-items: center; height: 44px; padding: 0 12px 0 16px; font-size: 13px; color: #63666a; background: #ffffff; border-bottom: 1px solid #dcdcda">
@@ -373,6 +373,20 @@
 </template>
 </div>
 </template>
+<template v-if="sortOpen">
+<div style="position: absolute; inset: 0; z-index: 20; display: flex; flex-direction: column; justify-content: flex-end">
+<button aria-label="Close sort" @click="closeSort" style="position: absolute; inset: 0; border: 0; padding: 0; background: rgba(32, 34, 37, 0.48); cursor: default"></button>
+<div role="dialog" aria-label="Sort by" style="position: relative; background: #ffffff; border-radius: 20px 20px 0 0; box-shadow: 0 -4px 24px #181b5b29; padding: 16px 16px calc(32px + env(safe-area-inset-bottom))">
+<div style="width: 40px; height: 4px; border-radius: 2px; background: #adaeae; margin: 0 auto 16px"></div>
+<div style="font-size: 20px; line-height: 28px; font-weight: 700; color: #202225">Sort by</div>
+<div role="group" aria-label="Sort by" style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px">
+<template v-for="g in sortOpts">
+<button :aria-pressed="g.on" @click="g.pick" :style="g.style">{{g.label}}<template v-if="g.up"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4"/><path d="M5.5 10.5L12 4l6.5 6.5"/></svg></template><template v-if="g.down"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16"/><path d="M5.5 13.5L12 20l6.5-6.5"/></svg></template></button>
+</template>
+</div>
+</div>
+</div>
+</template>
 <template v-if="filterOpen">
 <div style="position: absolute; inset: 0; z-index: 20; display: flex; flex-direction: column; justify-content: flex-end">
 <button aria-label="Close filters" @click="closeFilter" style="position: absolute; inset: 0; border: 0; padding: 0; background: rgba(32, 34, 37, 0.48); cursor: default"></button>
@@ -383,6 +397,7 @@
 <button aria-label="Close filters" @click="closeFilter" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border: 0; padding: 0; background: transparent; color: #63666a; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 </div>
 <div style="padding: 8px 20px 0">
+<template v-if="sortInFilter">
 <div style="display: flex; align-items: center; justify-content: space-between; min-height: 32px; margin-top: 8px">
 <span style="font-size: 16px; font-weight: 500">Sort by</span>
 </div>
@@ -391,6 +406,7 @@
 <button :aria-pressed="g.on" @click="g.toggle" :style="g.style">{{g.label}}</button>
 </template>
 </div>
+</template>
 <div style="display: flex; align-items: center; justify-content: space-between; min-height: 32px; margin-top: 12px">
 <span style="font-size: 16px; font-weight: 500">Rules</span>
 <button @click="clearRules" style="height: 36px; border: 0; padding: 0 4px; background: transparent; color: #171c8f; font-size: 16px; text-decoration: underline; cursor: pointer">Clear</button>
@@ -472,6 +488,8 @@ class Component extends DCLogic {
     const so = (this.state.flt || {}).sort || 'duration';
     if (so === 'value') rows.sort((a, b) => L === 'heat' ? b.intensity - a.intensity : a.health - b.health);
     if (so === 'vid') rows.sort((a, b) => Number(a.vid) - Number(b.vid));
+    if (so === 'vidDesc') rows.sort((a, b) => Number(b.vid) - Number(a.vid));
+    if (so === 'durationDesc') rows.reverse();
     return rows;
   }
   toggleChip(v) {
@@ -742,13 +760,16 @@ class Component extends DCLogic {
       collapsible: o === '4.1', showSub: o === '4.1' && !!this.state.collapsed,
       subText: 'Action list \u00b7 ' + (fOn.length ? chipDefs.filter(([v]) => fOn.indexOf(v) >= 0).map(([, l]) => l).join(', ') : 'All') + ' \u00b7 ' + animals.length,
       topBarStyle: 'background: #121672; padding-top: env(safe-area-inset-top); flex: none' + (o === '4.1' ? '; position: relative; z-index: 5' : ''),
-      headWrapStyle: 'position: absolute; top: 0; left: 0; right: 0; transform: translateY(' + (this.state.collapsed ? '-100%' : '0') + '); visibility: ' + (this.state.collapsed ? 'hidden' : 'visible') + '; transition: transform 220ms ease, visibility 0s linear ' + (this.state.collapsed ? '220ms' : '0s'),
+      headWrapStyle: 'position: absolute; top: 0; left: 0; right: 0; transform: translateY(' + (this.state.collapsed ? '-104px' : '0') + '); transition: transform 220ms ease',
       onScroll: (e) => this.onScroll(e),
       toTop: () => { if (o !== '4.1') return; const el = document.getElementById('lv-scroll'); if (el) el.scrollTo({ top: 0, behavior: 'smooth' }); },
       statusChipsB: chipDefs.map(([v, lbl]) => { const on = fOn.indexOf(v) >= 0; return { label: lbl, on, count: this.data().filter((d) => st[d.vid] === v).length, toggle: () => this.toggleChip(v), countStyle: 'font-weight: 400; color: #63666a', style: 'flex: none; display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 ' + (isHeat ? 16 : 12) + 'px; border-radius: 999px; font-family: inherit; font-size: 16px; line-height: 24px; font-weight: 500; white-space: nowrap; cursor: pointer; color: #171c8f; ' + (on ? 'background: #e9eaf6; border: 1px solid #171c8f' : 'background: transparent; border: 1px solid #dcdcda') }; }),
       viewToggleLabel: this.state.view === 'table' ? 'Switch to card view' : 'Switch to table view', toggleView: () => this.switchView(this.state.view === 'table' ? 'cards' : 'table'),
       shownText: animals.length + (animals.length === 1 ? ' animal' : ' animals'),
-      sortText: (() => { const so = (this.state.flt || {}).sort || 'duration'; return so === 'value' ? (isHeat ? 'Intensity \u2193' : 'Health \u2191') : so === 'vid' ? 'Animal number \u2191' : 'Duration \u2193'; })(), sortAria: 'Change sort order',
+      sortText: ({ duration: 'Started at', durationDesc: 'Started at', vid: 'VID', vidDesc: 'VID', value: isHeat ? 'Intensity' : 'Health' })[(this.state.flt || {}).sort || 'duration'], sortAria: 'Change sort order',
+      sortUp: ['duration', 'vid'].indexOf((this.state.flt || {}).sort || 'duration') >= 0 || (!isHeat && (this.state.flt || {}).sort === 'value'), sortDown: ['durationDesc', 'vidDesc'].indexOf((this.state.flt || {}).sort) >= 0 || (isHeat && (this.state.flt || {}).sort === 'value'),
+      sortInFilter: o !== '4.1', sortOpen: !!this.state.sortOpen, openSort: () => this.setState({ sortOpen: true, menu: null }), closeSort: () => this.setState({ sortOpen: false }),
+      sortOpts: [['duration', 'Started at', 1], ['durationDesc', 'Started at', 0], ['vidDesc', 'VID', 0], ['vid', 'VID', 1]].map(([v, lbl, u]) => { const on = ((this.state.flt || {}).sort || 'duration') === v; return { label: lbl, up: !!u, down: !u, on, pick: () => this.setState({ flt: Object.assign({}, this.state.flt || this.emptyF(), { sort: v }), sortOpen: false }), style: 'display: inline-flex; align-items: center; gap: 4px; height: 40px; padding: 0 16px; border-radius: 999px; font-family: inherit; font-size: 16px; line-height: 24px; font-weight: 500; cursor: pointer; ' + (on ? 'background: #171c8f; border: 1px solid #171c8f; color: #f7f7f7' : 'background: #ffffff; border: 1px solid #dcdcda; color: #2c2f33') }; }),
       viewTable: () => this.switchView('table'), viewCards: () => this.switchView('cards'),
       vTableStyle: 'width: 32px; height: 40px; display: flex; align-items: center; justify-content: center; padding: 0; border: 0; background: transparent; cursor: pointer; color: ' + (this.state.view === 'table' ? '#171c8f' : '#adaeae'), vCardStyle: 'width: 32px; height: 40px; display: flex; align-items: center; justify-content: center; padding: 0; border: 0; background: transparent; cursor: pointer; color: ' + (this.state.view === 'table' ? '#adaeae' : '#171c8f'),
       title: c.title, tab: c.tab, count: o === '4.1' ? this.data().filter((d) => st[d.vid] !== 'ignored').length : animals.length, isHeat, isHealth: !isHeat,
