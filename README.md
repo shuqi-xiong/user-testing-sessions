@@ -8,17 +8,19 @@ Published with GitHub Pages: <https://shuqi-xiong.github.io/user-testing-session
 
 | Folder | Topic | Date |
 |---|---|---|
-| `2026-12-action-marking/` | Marking animals in heat and with health issues as done (options 1, 2, 3, 4, 4.1) | December 2026 |
+| `2026-12-action-marking/` | Marking animals in heat and with health issues as done (split buttons under each card) | December 2026 |
 
 ### Action marking: links
 
 Add these to the end of the session URL:
 
-- `#o=4.1&l=heat`, `#o=2&l=heat` (use `l=health` for the Health list)
-- No hash: menu with all options
+- `#l=heat` for the Heat list, `#l=health` for the Health list (older links with `o=4.1&` still work)
+- No hash: menu with both lists
 - `&net=offline` or `&net=error` to show the offline and failure states
 - Reload the page to reset the data
-- `2026-12-action-marking/qr.html` has a QR code for each option and list, to scan or print
+- `2026-12-action-marking/qr.html` has a QR code for each list, to scan or print
+
+The prototype started with five options (1, 2, 3, 4, 4.1). Only 4.1 was kept; the others are in the git history before the commit that removed them.
 
 ## Adding a session
 

@@ -21,12 +21,8 @@
 </script>
 </head><body>
 <div id="menu" hidden>
-<h1>Action marking prototype</h1><p>Pick an option. Reload the page to start over.</p>
-<h2>Option 1 · Menu</h2><a href="#o=1&l=heat">Heat</a><a href="#o=1&l=health">Health</a>
-<h2>Option 2 · Side bar</h2><a href="#o=2&l=heat">Heat</a><a href="#o=2&l=health">Health</a>
-<h2>Option 3 · Swipe</h2><a href="#o=3&l=heat">Heat</a><a href="#o=3&l=health">Health</a>
-<h2>Option 4 · Acted on?</h2><a href="#o=4&l=heat">Heat</a><a href="#o=4&l=health">Health</a>
-<h2>Option 4.1 · Split buttons</h2><a href="#o=4.1&l=heat">Heat</a><a href="#o=4.1&l=health">Health</a>
+<h1>Action marking prototype</h1><p>Pick a list. Reload the page to start over.</p>
+<a href="#l=heat">Heat</a><a href="#l=health">Health</a>
 </div>
 <div id="app"></div>
 <template id="tpl">
@@ -34,48 +30,18 @@
 <div style="width: 100%; max-width: 480px; margin: 0 auto; height: 100dvh; position: relative; overflow: hidden; display: flex; flex-direction: column; background: #f7f7f7; color: #2c2f33; font-family: 'Frutiger Next Pro', Frutiger, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; -webkit-tap-highlight-color: transparent">
 
 <div :style="topBarStyle">
-<template v-if="selHeader">
-<div style="display: flex; align-items: center; gap: 6px; height: 56px; padding: 0 12px 0 4px">
-<button aria-label="Leave selection" @click="exitSelect" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; background: transparent; border: 0; color: #f7f7f7; padding: 0; cursor: pointer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-<div style="flex: 1; font-size: 16px; color: #f7f7f7">{{selText}}</div>
-<template v-if="textBulk">
-<div style="display: flex; gap: 6px">
-<button @click="bulkP" :disabled="noSel" :style="bulkPStyle">{{pShort}}</button>
-<button @click="bulkS" :disabled="noSel" :style="bulkSStyle">{{sShort}}</button>
-</div>
-</template>
-<template v-if="iconBulk">
-<div style="display: flex; margin-right: -12px">
-<button :aria-label="pLabel" @click="bulkP" :disabled="noSel" :style="bulkPIconStyle">
-<template v-if="isHeat"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4.5l5 5M15.5 3.5a2.1 2.1 0 013 0l2 2a2.1 2.1 0 010 3L18 11l-5-5z"/><path d="M14 7.5L5 16.5V19h2.5l9-9"/></svg></template>
-<template v-if="isHealth"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></template>
-</button>
-<button :aria-label="sLabel" @click="bulkS" :disabled="noSel" :style="bulkSIconStyle">
-<template v-if="isHeat"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></template>
-<template v-if="isHealth"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></template>
-</button>
-</div>
-</template>
-</div>
-</template>
-<template v-if="normalHeader">
 <div style="display: flex; align-items: center; gap: 4px; min-height: 60px; padding: 0 8px">
 <button aria-label="Back" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; background: transparent; border: 0; color: #f7f7f7; padding: 0; cursor: pointer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></button>
 <div @click="toTop" style="flex: 1; min-width: 0; padding-left: 4px; color: #f7f7f7"><div style="font-size: 18px; line-height: 26px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{title}}</div><template v-if="showSub"><div style="font-size: 14px; line-height: 18px; opacity: 0.85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{subText}}</div></template></div>
-<template v-if="showSelectIcon">
-<button aria-label="Select animals" @click="enterSelect" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; background: transparent; border: 0; color: #f7f7f7; padding: 0; cursor: pointer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 6h9M11 12h9M11 18h9M3.5 6l1.5 1.5L7.5 5M3.5 12l1.5 1.5 2.5-2.5M3.5 18l1.5 1.5 2.5-2.5"/></svg></button>
-</template>
 <button aria-label="Search" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; background: transparent; border: 0; color: #f7f7f7; padding: 0; cursor: pointer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
 </div>
-</template>
 </div>
 
-<template v-if="collapsible">
 <div style="position: relative; height: 0; flex: none; z-index: 4">
 <div :style="headWrapStyle">
 <div style="display: flex; flex: none; height: 48px; font-size: 14px; line-height: 18px">
-<div style="flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; background: #ffffff; color: #171c8f; font-weight: 700; border-top: 3px solid #fce300">Action list<template v-if="showCounts"><span style="font-weight: 500">{{count}}</span></template></div>
-<div style="flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; background: #4d51b2; color: #f7f7f7; font-weight: 500; border-top: 3px solid transparent">{{tab}}<template v-if="showCounts"><span>1239</span></template></div>
+<div style="flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; background: #ffffff; color: #171c8f; font-weight: 700; border-top: 3px solid #fce300">Action list<span style="font-weight: 500">{{count}}</span></div>
+<div style="flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; background: #4d51b2; color: #f7f7f7; font-weight: 500; border-top: 3px solid transparent">{{tab}}<span>1239</span></div>
 </div>
 <div style="display: flex; align-items: center; gap: 8px; height: 56px; box-sizing: border-box; padding: 0 8px; background: #f7f7f7">
 <button :aria-label="filterLabel" :aria-pressed="hasFilters" @click="openFilter" :style="filterBtnB"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><template v-if="hasFilters"><span aria-hidden="true" style="position: absolute; top: -6px; right: -6px; min-width: 20px; height: 20px; padding: 0 5px; box-sizing: border-box; border-radius: 999px; background: #171c8f; color: #ffffff; border: 2px solid #ffffff; font-size: 11px; font-weight: 700; line-height: 16px; text-align: center">{{fCountText}}</span></template></button>
@@ -94,66 +60,8 @@
 </div>
 </div>
 </div>
-</template>
-
-<template v-if="showTabs">
-<div style="display: flex; flex: none; min-height: 48px; font-size: 14px; line-height: 18px">
-<div style="flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; background: #ffffff; color: #171c8f; font-weight: 700; border-top: 3px solid #fce300">Action list<template v-if="showCounts"><span style="font-weight: 500">{{count}}</span></template></div>
-<div style="flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; background: #4d51b2; color: #f7f7f7; font-weight: 500; border-top: 3px solid transparent">{{tab}}<template v-if="showCounts"><span>1239</span></template></div>
-</div>
-</template>
-
-<template v-if="showChipFilters">
-<div style="flex: none; background: #f7f7f7; border-bottom: 1px solid #dcdcda">
-<div style="display: flex; align-items: center; gap: 8px; padding: 8px 12px 4px; overflow: hidden">
-<button :aria-label="filterLabel" @click="openFilter" :style="filterBtnStyle"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><template v-if="hasFilters"><span aria-hidden="true" style="position: absolute; top: -6px; right: -6px; min-width: 20px; height: 20px; padding: 0 5px; box-sizing: border-box; border-radius: 999px; background: #171c8f; color: #ffffff; border: 2px solid #ffffff; font-size: 11px; font-weight: 700; line-height: 16px; text-align: center">{{fCountText}}</span></template></button>
-<span style="flex: none; height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #dcdcda; background: #ffffff; color: #171c8f; font-size: 14px; display: flex; align-items: center">Rules</span>
-<span style="flex: none; height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #a1a3d5; background: #e9eaf6; color: #171c8f; font-size: 14px; display: flex; align-items: center">Group: Heifer</span>
-<span style="flex: none; height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #dcdcda; background: #ffffff; color: #171c8f; font-size: 14px; display: flex; align-items: center">Status</span>
-</div>
-<div style="display: flex; align-items: center; justify-content: space-between; padding: 4px 12px 8px; font-size: 14px">
-<span style="color: #63666a">{{countText}}</span>
-<span style="display: flex; align-items: center; gap: 4px"><span style="color: #171c8f; font-weight: 500">Duration ↓</span>
-<template v-if="showSideToggle">
-<button :aria-label="sideToggleLabel" :aria-pressed="sideOpen" @click="toggleSide" :style="sideToggleStyle"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><path d="M15 4.5v15"/></svg></button>
-</template></span>
-</div>
-</div>
-</template>
-
-<template v-if="showSelectAllRow">
-<div style="flex: none; display: flex; justify-content: flex-end; align-items: center; height: 48px; padding: 0 8px 0 12px; background: #f7f7f7; border-bottom: 1px solid #dcdcda">
-<button @click="selectAll" style="height: 44px; display: flex; align-items: center; gap: 10px; background: transparent; border: 0; padding: 0 4px; font-size: 14px; color: #2c2f33; cursor: pointer">Select all <span :style="selectAllBox"><template v-if="allSelected"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></template></span></button>
-</div>
-</template>
-
-<template v-if="showViewRow">
-<div style="flex: none; display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 4px 0 8px; background: #f7f7f7; border-bottom: 1px solid #dcdcda">
-<button :aria-label="filterLabel" @click="openFilter" :style="filterBtnStyle"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><template v-if="hasFilters"><span aria-hidden="true" style="position: absolute; top: -6px; right: -6px; min-width: 20px; height: 20px; padding: 0 5px; box-sizing: border-box; border-radius: 999px; background: #171c8f; color: #ffffff; border: 2px solid #ffffff; font-size: 11px; font-weight: 700; line-height: 16px; text-align: center">{{fCountText}}</span></template></button>
-<template v-if="showStatusChips">
-<span aria-hidden="true" style="flex: none; width: 1px; height: 32px; background: #dcdcda"></span>
-<div style="flex: 1; min-width: 0; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none">
-<template v-for="ch in statusChips">
-<button :aria-pressed="ch.on" @click="ch.toggle" :style="ch.style">{{ch.label}}</button>
-</template>
-</div>
-</template>
-<template v-if="showDuration">
-<span style="flex: 1; color: #171c8f; font-size: 14px; font-weight: 500">Duration ↓</span>
-</template>
-<template v-if="showViewToggles">
-<button aria-label="Table view" @click="showTable" :style="tableBtnStyle"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="1"/><path d="M4 10h16M4 14.5h16"/></svg></button>
-<button aria-label="Card view" @click="showCards" :style="cardBtnStyle"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></svg></button>
-</template>
-<template v-if="showSideToggle">
-<button :aria-label="sideToggleLabel" :aria-pressed="sideOpen" @click="toggleSide" :style="sideToggleStyle"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><path d="M15 4.5v15"/></svg></button>
-</template>
-</div>
-</template>
-
 <div id="lv-scroll" @scroll.passive="onScroll" style="flex: 1; overflow-y: auto; overflow-x: hidden; position: relative; scrollbar-width: none; -ms-overflow-style: none; overscroll-behavior: contain">
-<template v-if="collapsible"><div style="height: 144px"></div></template>
-<div :style="viewAnimStyle">
+<div style="height: 144px"></div><div :style="viewAnimStyle">
 <template v-if="tableView">
 <div style="display: flex; align-items: center; height: 48px; padding: 0 12px 0 16px; font-size: 14px; color: #63666a; background: #ffffff; border-bottom: 1px solid #dcdcda">
 <template v-for="c in cols"><button :aria-label="c.aria" @click="c.run" :style="c.style">{{c.label}}<template v-if="c.up"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4"/><path d="M5.5 10.5L12 4l6.5 6.5"/></svg></template><template v-if="c.down"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16"/><path d="M5.5 13.5L12 20l6.5-6.5"/></svg></template></button></template>
@@ -171,17 +79,6 @@
 <template v-if="cardView">
 <template v-for="a in animals">
 <div :style="a.wrapStyle">
-<template v-if="a.revealing">
-<div :style="a.revealStyle">
-<span :style="a.revIconStyle">
-<template v-if="a.rv.iInsem"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4.5l5 5M15.5 3.5a2.1 2.1 0 013 0l2 2a2.1 2.1 0 010 3L18 11l-5-5z"/><path d="M14 7.5L5 16.5V19h2.5l9-9"/></svg></template>
-<template v-if="a.rv.iTrash"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></template>
-<template v-if="a.rv.iCheck"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></template>
-<template v-if="a.rv.iEye"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></template>
-<template v-if="a.rv.iUndo"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 010 11H11"/></svg></template>
-</span>
-</div>
-</template>
 <div :style="a.rowFlex">
 <div @pointerdown="a.down" @pointermove="a.move" @pointerup="a.up" @pointercancel="a.up" :style="a.bodyStyle">
 <div style="display: flex; align-items: center; gap: 8px; min-height: 32px">
@@ -189,9 +86,6 @@
 <span style="display: inline-flex; align-items: center; gap: 2px; font-size: 16px; line-height: 24px; font-weight: 500; color: #63666a"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="3.2 3.87" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg>{{a.kind}}</span>
 <span style="flex: 1"></span>
 <span :style="a.tagStyle">{{a.tag}}</span>
-<template v-if="a.showDots">
-<button :aria-label="`Actions for ${a.vid}`" @click="a.openMenu" style="width: 44px; height: 44px; margin: -6px -12px -6px -6px; display: flex; align-items: center; justify-content: center; background: transparent; border: 0; padding: 0; color: #2c2f33; cursor: pointer"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
-</template>
 <template v-if="a.showCheck">
 <button :aria-label="`Select ${a.vid}`" @click="a.toggle" style="width: 44px; height: 44px; margin: -6px -10px -6px -4px; display: flex; align-items: center; justify-content: center; background: transparent; border: 0; padding: 0; cursor: pointer"><span :style="a.boxStyle"><template v-if="a.selected"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></template></span></button>
 </template>
@@ -226,7 +120,7 @@
 <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-top: 8px">
 <div style="flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 4px">
 <template v-for="c in a.chips">
-<span :style="c.style"><span :style="c.dot"></span>{{c.label}}<template v-if="c.drop"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></template></span>
+<span :style="c.style"><span :style="c.dot"></span>{{c.label}}</span>
 </template>
 </div>
 <div style="flex: none; width: 96px; height: 44px; display: flex; align-items: flex-end; gap: 2px" aria-hidden="true">
@@ -235,41 +129,13 @@
 </div>
 </template>
 
-<template v-if="a.menuOpen">
-<div role="menu" style="position: absolute; top: 44px; right: 12px; min-width: 210px; background: #ffffff; border-radius: 4px; box-shadow: 0 4px 12px #181b5b24, 0 1px 4px #181b5b0a; padding: 4px 0; z-index: 7">
-<template v-for="m in a.menuItems">
-<button role="menuitem" @click="m.run" :style="m.style">{{m.label}}</button>
-</template>
-</div>
-</template>
 </div>
 
 
-<template v-if="a.showSide">
-<div :style="a.sideColStyle">
-<template v-for="s in a.side">
-<button :aria-label="s.label" @click="s.run" :style="s.style">
-<template v-if="s.iInsem"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4.5l5 5M15.5 3.5a2.1 2.1 0 013 0l2 2a2.1 2.1 0 010 3L18 11l-5-5z"/><path d="M14 7.5L5 16.5V19h2.5l9-9"/></svg></template>
-<template v-if="s.iTrash"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></template>
-<template v-if="s.iCheck"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></template>
-<template v-if="s.iEye"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></template>
-<template v-if="s.iEyeOff"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10.8 10.8 0 0112 5c6.5 0 10 7 10 7a17 17 0 01-3.2 4M6.6 6.6C3.7 8.4 2 12 2 12s3.5 7 10 7a9.7 9.7 0 005.4-1.6M9.9 9.9a3 3 0 004.2 4.2"/></svg></template>
-<template v-if="s.iHealth"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M12 10.5v6M9 13.5h6"/></svg></template>
-<template v-if="s.iUndo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 010 11H11"/></svg></template>
-</button>
-</template>
-</div>
-</template>
-<template v-if="a.showPeek">
-<button :aria-label="`Show actions for ${a.vid}`" @click="a.openRow" style="position: absolute; top: 0; right: 0; bottom: 0; width: 28px; border: 0; padding: 0; background: transparent; cursor: pointer; z-index: 2"></button>
-</template>
 </div>
 
 <template v-if="a.showFooter">
 <div style="display: flex; align-items: stretch; min-height: 48px; border-top: 1px solid #dcdcda; background: #ffffff">
-<template v-if="a.footerAsk">
-<span style="flex: 1; display: flex; align-items: center; padding: 0 16px; font-size: 14px; color: #63666a">{{a.footerText}}</span>
-</template>
 <template v-for="f in a.foot">
 <button :aria-label="f.label" @click="f.run" :style="f.style">
 <template v-if="f.iInsem"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4.5l5 5M15.5 3.5a2.1 2.1 0 013 0l2 2a2.1 2.1 0 010 3L18 11l-5-5z"/><path d="M14 7.5L5 16.5V19h2.5l9-9"/></svg></template>
@@ -285,9 +151,6 @@
 </div>
 </template>
 
-<template v-if="a.bannerHere">
-<div role="alert" style="display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: #fddbdb; color: #8e0f0f; font-size: 14px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e20000" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></svg>{{bannerText}}</div>
-</template>
 </div>
 </template>
 <div style="height: 96px"></div>
@@ -299,20 +162,9 @@
 <div :style="barWrapStyle">
 <template v-if="barSimple">
 <div :style="barRowStyle">
-<template v-if="barActions"><button aria-label="Clear selection" @click="clearSel" style="width: 52px; flex: none; display: flex; align-items: center; justify-content: center; border: 0; padding: 0; background: #121672; color: #f7f7f7; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></template>
 <span :style="barLabelStyle">{{barLabel}}</span>
 <template v-if="noSel">
-<span :style="selAllWrapStyle"><button @click="selectAll" :style="selAllBtnStyle">{{selectAllText}}<template v-if="collapsible"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg></template></button></span>
-</template>
-<template v-if="barActions">
-<button :aria-label="pLabel" @click="bulkP" style="width: 64px; flex: none; display: flex; align-items: center; justify-content: center; border: 0; padding: 0; background: #1a771e; color: #ffffff; cursor: pointer">
-<template v-if="isHeat"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4.5l5 5M15.5 3.5a2.1 2.1 0 013 0l2 2a2.1 2.1 0 010 3L18 11l-5-5z"/><path d="M14 7.5L5 16.5V19h2.5l9-9"/></svg></template>
-<template v-if="isHealth"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></template>
-</button>
-<button :aria-label="sLabel" @click="bulkS" style="width: 64px; flex: none; display: flex; align-items: center; justify-content: center; border: 0; border-left: 1px solid #dcdcda; padding: 0; background: #ffffff; color: #2c2f33; cursor: pointer">
-<template v-if="isHeat"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></template>
-<template v-if="isHealth"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></template>
-</button>
+<span :style="selAllWrapStyle"><button @click="selectAll" :style="selAllBtnStyle">{{selectAllText}}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg></button></span>
 </template>
 </div>
 </template>
@@ -349,20 +201,6 @@
 </div>
 </template>
 </div>
-</template>
-
-<template v-if="showPager">
-<div style="flex: none; display: flex; align-items: center; justify-content: space-between; height: 52px; padding: 0 20px 8px; background: #ffffff; border-top: 1px solid #dcdcda; color: #171c8f; font-size: 14px">
-<span>‹</span><span style="width: 32px; height: 32px; border-radius: 4px; background: #171c8f; color: #ffffff; display: flex; align-items: center; justify-content: center; font-weight: 700">1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>›</span>
-</div>
-</template>
-
-<template v-if="menuOpen">
-<button aria-label="Close menu" @click="closeMenu" style="position: absolute; inset: 0; background: transparent; border: 0; z-index: 5; cursor: default"></button>
-</template>
-
-<template v-if="showHint">
-<div :style="hintStyle">{{hintText}}</div>
 </template>
 
 <template v-if="hasToast">
@@ -479,16 +317,6 @@
 <button aria-label="Close filters" @click="closeFilter" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border: 0; padding: 0; background: transparent; color: #63666a; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 </div>
 <div style="padding: 8px 20px 0">
-<template v-if="sortInFilter">
-<div style="display: flex; align-items: center; justify-content: space-between; min-height: 32px; margin-top: 8px">
-<span style="font-size: 16px; font-weight: 500">Sort by</span>
-</div>
-<div role="group" aria-label="Sort by" style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px">
-<template v-for="g in sortChips">
-<button :aria-pressed="g.on" @click="g.toggle" :style="g.style">{{g.label}}</button>
-</template>
-</div>
-</template>
 <div style="display: flex; align-items: center; justify-content: space-between; min-height: 32px; margin-top: 12px">
 <span style="font-size: 16px; font-weight: 500">Rules</span>
 <button @click="clearRules" style="height: 36px; border: 0; padding: 0 4px; background: transparent; color: #171c8f; font-size: 16px; text-decoration: underline; cursor: pointer">Clear</button>
@@ -531,14 +359,12 @@ class Component extends DCLogic {
     this.state = {
       st: { heat: { '601': 'todo', '1043': 'todo', '2217': 'todo', '388': 'inseminated', '745': 'todo', '1290': 'todo' },
             health: { '601': 'todo', '1043': 'checked', '2217': 'todo', '388': 'done', '745': 'todo', '1290': 'checked' } },
-      pend: { heat: {}, health: {} }, mine: { heat: {}, health: {} },
-      menu: null, sel: null, toast: null, banner: null, view: 'cards',
-      dragId: null, dx: 0, slide: null, sdx: 0, hint: true, sideOpen: false, collapsed: false
+      pend: { heat: {}, health: {} }, chips: { heat: ['todo'], health: ['todo'] },
+      sel: null, toast: null, view: 'cards', slide: null, sdx: 0, collapsed: false
     };
     this.drag = null; this.sl = null; this.timers = {};
   }
   componentWillUnmount() { Object.keys(this.timers).forEach((k) => clearTimeout(this.timers[k])); }
-  opt() { const o = String(this.props.option ?? '1'); return ['1', '2', '3', '4', '4.1'].indexOf(o) >= 0 ? o : '1'; }
   lst() { return this.props.list === 'health' ? 'health' : 'heat'; }
   net() { return this.props.network ?? 'Online'; }
   cfg() {
@@ -577,10 +403,9 @@ class Component extends DCLogic {
     return rows;
   }
   toggleChip(v) {
-    const L = this.lst(), C = Object.assign({}, this.state.chips || {}), f = (C[L] || []).slice();
-    if (this.opt() === '4.1') { if (f.length === 1 && f[0] === v) return; C[L] = [v]; this.setState({ chips: C, sel: null }); return; }
-    const i = f.indexOf(v); if (i >= 0) f.splice(i, 1); else f.push(v);
-    C[L] = f; this.setState({ chips: C, sel: null });
+    const L = this.lst(), C = Object.assign({}, this.state.chips || {}), f = C[L] || [];
+    if (f.length === 1 && f[0] === v) return;
+    C[L] = [v]; this.setState({ chips: C, sel: null });
   }
   resetMany(ids) {
     const L = this.lst(), S = Object.assign({}, this.state.st), P = Object.assign({}, this.state.pend);
@@ -591,7 +416,7 @@ class Component extends DCLogic {
   }
   later(k, ms, fn) { clearTimeout(this.timers[k]); this.timers[k] = setTimeout(fn, ms); }
   say(toast) {
-    this.setState({ toast, hint: false, toastKey: (this.state.toastKey || 0) + 1 });
+    this.setState({ toast, toastKey: (this.state.toastKey || 0) + 1 });
     if (toast.kind === 'error') clearTimeout(this.timers.toast);
     else this.later('toast', 5000, () => this.setState({ toast: null }));
   }
@@ -599,32 +424,31 @@ class Component extends DCLogic {
   apply(ids, status, retry) {
     const L = this.lst(), net = this.net(), st = this.state.st[L];
     const elig = ids.filter((id) => st[id] !== status), skipped = ids.length - elig.length, w = this.word(status);
-    if (!elig.length) { this.setState({ menu: null }); this.say({ kind: 'info', text: (ids.length === 1 ? ids[0] + ' is' : 'These animals are') + ' already ' + w + '.' }); return; }
+    if (!elig.length) { this.say({ kind: 'info', text: (ids.length === 1 ? ids[0] + ' is' : 'These animals are') + ' already ' + w + '.' }); return; }
     const who = elig.length === 1 ? elig[0] : elig.length + ' animals';
     if (net === 'Server error' && !retry) {
-      this.setState({ menu: null });
       this.say({ kind: 'error', text: "Couldn't save " + who + ". The server didn't respond.", action: 'Retry', run: () => this.apply(ids, status, true) });
       return;
     }
-    const prevSt = Object.assign({}, st), prevP = Object.assign({}, this.state.pend[L]), prevM = Object.assign({}, this.state.mine[L]);
-    const nst = Object.assign({}, st), np = Object.assign({}, prevP), nm = Object.assign({}, prevM);
-    elig.forEach((id) => { nst[id] = status; nm[id] = true; if (net === 'No connection') np[id] = true; else delete np[id]; });
-    const S = Object.assign({}, this.state.st), P = Object.assign({}, this.state.pend), M = Object.assign({}, this.state.mine);
-    S[L] = nst; P[L] = np; M[L] = nm;
-    this.setState({ st: S, pend: P, mine: M, menu: null, sel: null, banner: null });
+    const prevSt = Object.assign({}, st), prevP = Object.assign({}, this.state.pend[L]);
+    const nst = Object.assign({}, st), np = Object.assign({}, prevP);
+    elig.forEach((id) => { nst[id] = status; if (net === 'No connection') np[id] = true; else delete np[id]; });
+    const S = Object.assign({}, this.state.st), P = Object.assign({}, this.state.pend);
+    S[L] = nst; P[L] = np;
+    this.setState({ st: S, pend: P, sel: null });
     let text = status === 'ignored' ? who + ' ignored and removed from the action list.' : who + ' marked as ' + w + '.';
     if (skipped) text += ' ' + skipped + ' already ' + w + ', skipped.';
     if (net === 'No connection') text = (status === 'ignored' ? who + ' removed from the action list. ' : who + ' saved. ') + 'Syncs when you’re back online.';
     this.say({ kind: net === 'No connection' ? 'offline' : 'success', text, action: 'Undo', run: () => {
-      const S2 = Object.assign({}, this.state.st), P2 = Object.assign({}, this.state.pend), M2 = Object.assign({}, this.state.mine);
-      S2[L] = prevSt; P2[L] = prevP; M2[L] = prevM;
-      this.setState({ st: S2, pend: P2, mine: M2, toast: null });
+      const S2 = Object.assign({}, this.state.st), P2 = Object.assign({}, this.state.pend);
+      S2[L] = prevSt; P2[L] = prevP;
+      this.setState({ st: S2, pend: P2, toast: null });
     } });
   }
   reset(id) {
     const L = this.lst(), S = Object.assign({}, this.state.st), P = Object.assign({}, this.state.pend);
     S[L] = Object.assign({}, S[L]); S[L][id] = 'todo'; P[L] = Object.assign({}, P[L]); delete P[L][id];
-    this.setState({ st: S, pend: P, menu: null });
+    this.setState({ st: S, pend: P });
     this.say({ kind: 'info', text: id + ' is back to To do.' });
   }
   segs(ids, s, seg) {
@@ -655,67 +479,33 @@ class Component extends DCLogic {
   allPool() {
     const L = this.lst(), st = this.state.st[L], f = (this.state.chips || {})[L] || [];
     const ids = this.visible().map((d) => d.vid);
-    if (this.opt() !== '1' && f.length === 1) return ids;
+    if (f.length === 1) return ids;
     return ids.filter((id) => st[id] === 'todo');
   }
-  blocking() { return ['1', '2', '3'].indexOf(this.opt()) >= 0; }
   toggle(id) {
-    const st = this.state.st[this.lst()], sel = Object.assign({}, this.state.sel || {});
-    if (sel[id]) { delete sel[id]; this.setState({ sel, banner: null }); return; }
-    const first = Object.keys(sel)[0];
-    if (this.blocking() && first && st[first] !== st[id]) { this.setState({ banner: id }); this.later('banner', 3500, () => this.setState({ banner: null })); return; }
-    sel[id] = true; this.setState({ sel, banner: null, hint: false });
+    const sel = Object.assign({}, this.state.sel || {});
+    if (sel[id]) delete sel[id]; else sel[id] = true;
+    this.setState({ sel });
   }
   selectAll() {
-    const st = this.state.st[this.lst()], ids = this.visible().map((d) => d.vid), cur = Object.keys(this.state.sel || {});
-    let pool = ids;
-    if (this.blocking()) { const base = cur.length ? st[cur[0]] : 'todo'; pool = ids.filter((id) => st[id] === base); }
-    else pool = this.allPool();
-    const all = pool.every((id) => (this.state.sel || {})[id]);
+    const pool = this.allPool(), all = pool.every((id) => (this.state.sel || {})[id]);
     const sel = {}; if (!all) pool.forEach((id) => { sel[id] = true; });
-    this.setState({ sel: this.blocking() ? sel : (all ? {} : sel), banner: null });
+    this.setState({ sel });
   }
   down(id, e) {
-    const o = this.opt();
-    if (o === '4.1') {
-      if (e.target && e.target.closest && e.target.closest('button')) return;
-      this.drag = { id, x: e.clientX, y: e.clientY, moved: false };
-      this.later('lp', 500, () => { if (this.drag && !this.drag.moved) { this.drag = null; try { navigator.vibrate && navigator.vibrate(10); } catch (_) {} this.toggle(id); } });
-      return;
-    }
-    if (o !== '3' && o !== '2') return;
-    if (o === '2' && this.state.sel) return;
-    this.drag = { id, x: e.clientX, y: e.clientY, moved: false };
-    try { e.currentTarget.setPointerCapture(e.pointerId); } catch (_) {}
-    if (o === '3' && !this.state.sel) this.later('lp', 550, () => { if (this.drag && !this.drag.moved) { this.drag = null; this.setState({ sel: { [id]: true }, dragId: null, dx: 0, hint: false }); } });
+    if (e.target && e.target.closest && e.target.closest('button')) return;
+    this.drag = { id, x: e.clientX, y: e.clientY };
+    this.later('lp', 500, () => { if (this.drag) { this.drag = null; try { navigator.vibrate && navigator.vibrate(10); } catch (_) {} this.toggle(id); } });
   }
   move(e) {
     const d = this.drag; if (!d) return;
-    const dx = e.clientX - d.x, dy = e.clientY - d.y;
-    if (!d.moved && Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
-    if (!d.moved && Math.abs(dy) > Math.abs(dx)) { this.drag = null; clearTimeout(this.timers.lp); return; }
-    d.moved = true; clearTimeout(this.timers.lp);
-    if (this.opt() === '4.1') { this.drag = null; return; }
-    if (this.state.sel) return;
-    const lim = this.opt() === '2' ? 72 : 170;
-    this.setState({ dragId: d.id, dx: Math.max(-lim, Math.min(lim, dx)) });
+    if (Math.abs(e.clientX - d.x) < 8 && Math.abs(e.clientY - d.y) < 8) return;
+    this.drag = null; clearTimeout(this.timers.lp);
   }
   up() {
     const d = this.drag; clearTimeout(this.timers.lp); this.drag = null;
     if (!d) return;
-    if (this.opt() === '4.1') { if (!d.moved) { if (Object.keys(this.state.sel || {}).length) this.toggle(d.id); else this.setState({ detail: d.id }); } return; }
-    if (!d.moved) { if (this.state.sel) this.toggle(d.id); return; }
-    const dx = this.state.dx, c = this.cfg();
-    this.setState({ dragId: null, dx: 0 });
-    if (this.opt() === '2') {
-      const rows = Object.assign({}, this.state.rows || {});
-      if (dx <= -40) rows[d.id] = true; else if (dx >= 40) rows[d.id] = false;
-      this.setState({ rows });
-      return;
-    }
-    const cur = this.state.st[this.lst()][d.id], done = cur === 'inseminated' || cur === 'done';
-    if (dx <= -110) { if (done) this.reset(d.id); else this.apply([d.id], c.p); }
-    else if (dx >= 110) this.apply([d.id], c.s);
+    if (Object.keys(this.state.sel || {}).length) this.toggle(d.id); else this.setState({ detail: d.id });
   }
   slideDown(kind, e) { this.sl = { kind, x: e.clientX }; try { e.currentTarget.setPointerCapture(e.pointerId); } catch (_) {} this.setState({ slide: kind, sdx: 0 }); }
   slideMove(e) { if (!this.sl) return; this.setState({ sdx: Math.max(0, Math.min(302, e.clientX - this.sl.x)) }); }
@@ -726,16 +516,14 @@ class Component extends DCLogic {
     if (ok) this.apply(Object.keys(this.state.sel || {}), s.kind === 'p' ? c.p : c.s);
   }
   onScroll(e) {
-    if (this.opt() !== '4.1') return;
     const y = e.target.scrollTop, d = y - (this.lastY || 0); this.lastY = y;
     if (y < 8) { if (this.state.collapsed) this.setState({ collapsed: false }); }
     else if (d > 4 && y > 72) { if (!this.state.collapsed) this.setState({ collapsed: true }); }
     else if (d < -4) { if (this.state.collapsed) this.setState({ collapsed: false }); }
   }
   renderVals() {
-    const o = this.opt(), L = this.lst(), c = this.cfg(), st = this.state.st[L], pend = this.state.pend[L], mine = this.state.mine[L];
+    const L = this.lst(), c = this.cfg(), st = this.state.st[L], pend = this.state.pend[L];
     const sel = this.state.sel || {}, n = Object.keys(sel).length;
-    const fam4 = o === '4' || o === '4.1', selMode = !fam4 && this.state.sel !== null;
     const isHeat = L === 'heat';
     const TAG = {
       todo: 'background: #ff8800; color: #2c2f33',
@@ -746,91 +534,37 @@ class Component extends DCLogic {
     const DOT = { Rumination: '#b933ad', Feeding: '#0a3cb4', Resting: '#202225', Standing: '#ff6319', Activity: '#a5a000' };
     const btnBase = 'display: flex; align-items: center; justify-content: center; border: 0; padding: 0; cursor: pointer; ';
     const animals = this.visible().map((d) => {
-      const id = d.vid, s = st[id], todo = s === 'todo', openish = todo || (!isHeat && s === 'checked');
-      const dragging = this.state.dragId === id, dx = dragging ? this.state.dx : 0, selected = !!sel[id];
-      const icon = (k) => ({ iInsem: k === 'insem', iTrash: k === 'trash', iCheck: k === 'check', iEye: k === 'eye', iEyeOff: k === 'eyeoff', iHealth: k === 'health', iUndo: k === 'undo' });
-      const pIcon = isHeat ? 'insem' : 'check', sIcon = isHeat ? 'trash' : 'eye';
-      let side = [];
-      const rowState = (this.state.rows || {})[id];
-      const sideShown = o === '2' && !selMode && (rowState === undefined ? !!this.state.sideOpen : rowState);
-      if (o === '2' && !selMode) {
-        const sq = btnBase + 'width: 64px; height: 64px; ';
-        if (todo) side = [Object.assign({ label: c.pLabel + ' ' + id, run: () => this.apply([id], c.p), style: sq + 'background: #1a771e; color: #ffffff' }, icon(pIcon)),
-                          Object.assign({ label: c.sLabel + ' ' + id, run: () => this.apply([id], c.s), style: sq + 'background: #f3f3f3; color: #2c2f33; border-bottom: 1px solid #dcdcda' }, icon(sIcon))];
-        else if (openish) side = [Object.assign({ label: c.pLabel + ' ' + id, run: () => this.apply([id], c.p), style: sq + 'background: #1a771e; color: #ffffff' }, icon(pIcon)),
-                          Object.assign({ label: 'Back to To do ' + id, run: () => this.reset(id), style: sq + 'background: #f3f3f3; color: #2c2f33; border-bottom: 1px solid #dcdcda' }, icon('undo'))];
-        else side = [Object.assign({ label: 'Back to To do ' + id, run: () => this.reset(id), style: sq + 'background: #f3f3f3; color: #2c2f33; border-bottom: 1px solid #dcdcda' }, icon('undo'))];
-      }
-      let foot = [], footerText = '';
-      if (fam4 && this.state.view === 'cards' && n === 0) {
-        const seg = btnBase + 'min-width: 64px; ';
-        if (openish) {
-          footerText = 'Acted on?';
-          if (o === '4') {
-            foot = [Object.assign({ label: c.pLabel + ' ' + id, run: () => this.apply([id], c.p), style: seg + 'background: #1a771e; color: #ffffff' }, icon(pIcon))];
-            foot.push(todo ? Object.assign({ label: c.sLabel + ' ' + id, run: () => this.apply([id], c.s), style: seg + 'background: #ffffff; color: #2c2f33; border-left: 1px solid #dcdcda' }, icon(sIcon))
-                           : Object.assign({ label: 'Back to To do ' + id, run: () => this.reset(id), style: seg + 'background: #ffffff; color: #2c2f33; border-left: 1px solid #dcdcda' }, icon('undo')));
-          } else {
-            foot = this.segs([id], s, seg);
-          }
-        } else if (o === '4.1') {
-          foot = this.segs([id], s, seg);
-        } else {
-          footerText = LABEL[s] + (mine[id] ? ' · just now · by you' : ' · yesterday · by Marco') + (pend[id] ? ' · waiting to sync' : '');
-          foot = [Object.assign({ label: 'Undo, back to To do ' + id, run: () => this.reset(id), style: seg + 'background: #ffffff; color: #2c2f33; border-left: 1px solid #dcdcda' }, icon('undo'))];
-        }
-      }
-      let menuItems = [];
-      if (o === '1' && this.state.menu === id) {
-        const mi = 'display: block; width: 100%; min-height: 48px; padding: 0 16px; text-align: left; background: #ffffff; border: 0; font-size: 16px; cursor: pointer; color: ';
-        if (todo) menuItems = [{ label: c.pLabel, run: () => this.apply([id], c.p), style: mi + '#2c2f33' }, { label: c.sLabel, run: () => this.apply([id], c.s), style: mi + (isHeat ? '#c30000' : '#2c2f33') }];
-        else if (openish) menuItems = [{ label: c.pLabel, run: () => this.apply([id], c.p), style: mi + '#2c2f33' }, { label: 'Back to To do', run: () => this.reset(id), style: mi + '#2c2f33' }];
-        else menuItems = [{ label: 'Back to To do', run: () => this.reset(id), style: mi + '#2c2f33' }];
-      }
-      const left = dx < 0, revealing = o === '3' && dragging && dx !== 0;
-      const pastP = dx <= -110, pastS = dx >= 110;
-      const completed = s === 'inseminated' || s === 'done';
-      const revBg = left && completed ? (pastP ? '#2c2f33' : '#63666a') : left ? (pastP ? '#1a771e' : '#6f9437') : (isHeat ? (pastS ? '#c30000' : '#e06a6a') : (pastS ? '#00aae8' : '#7fd3f2'));
-      const revFg = left && completed ? '#ffffff' : left ? '#ffffff' : (isHeat ? '#ffffff' : '#1b1c1e');
+      const id = d.vid, s = st[id], selected = !!sel[id];
+      const foot = this.state.view === 'cards' && n === 0 ? this.segs([id], s, btnBase + 'min-width: 64px; ') : [];
       return {
-        vid: id, kind: d.kind, started: d.started, lastAI: d.lastAI, prev: d.prev, calving: d.calving, intensity: d.intensity, health: d.health, intensityText: d.intensity + ' %', healthText: d.health + ' % ↓', healthNum: d.health + ' %',
+        vid: id, kind: d.kind, started: d.started, lastAI: d.lastAI, prev: d.prev, calving: d.calving, intensityText: d.intensity + ' %', healthNum: d.health + ' %',
         isHeat, isHealth: !isHeat, tag: LABEL[s], selected, pending: !!pend[id],
         startedShort: String(d.started).replace(/ hours?/, ' h').replace(/ minutes?| min/, ' min'),
         rowVal: isHeat ? d.intensity + ' %' : d.health + ' %', rowValStyle: 'width: 86px; font-weight: 700; font-variant-numeric: tabular-nums' + (!isHeat && d.health < 30 ? '; color: #c30000' : ''),
         tagStyle: 'display: inline-flex; align-items: center; height: 26px; padding: 0 8px; border-radius: 4px; font-size: 14px; line-height: 18px; font-weight: 500; white-space: nowrap; ' + TAG[s],
         markerStyle: 'position: absolute; top: 0; left: ' + d.marker + '%; width: 2px; height: 50px; margin-left: -1px; background: #202225',
-        chips: ['Rumination', 'Feeding', 'Resting', 'Standing', 'Activity'].map((x) => { const on = (d.chips || []).indexOf(x) >= 0; return { label: x, drop: false, style: 'display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 6px; border-radius: 2px; font-size: 14px; line-height: 18px; font-weight: 400; white-space: nowrap; ' + (on ? 'background: #fddbdb; color: #c30000' : 'background: #efefef; color: #adaeae'), dot: 'flex: none; width: 8px; height: 8px; border-radius: 999px; background: ' + DOT[x] }; }),
+        chips: ['Rumination', 'Feeding', 'Resting', 'Standing', 'Activity'].map((x) => { const on = (d.chips || []).indexOf(x) >= 0; return { label: x, style: 'display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 6px; border-radius: 2px; font-size: 14px; line-height: 18px; font-weight: 400; white-space: nowrap; ' + (on ? 'background: #fddbdb; color: #c30000' : 'background: #efefef; color: #adaeae'), dot: 'flex: none; width: 8px; height: 8px; border-radius: 999px; background: ' + DOT[x] }; }),
         bars: (d.bars || []).map((h) => ({ s: 'flex: 1; height: ' + Math.round(h * 44 / 48) + 'px; background: #ea5c5c' })),
-        showDots: o === '1' && !selMode, showCheck: selMode || (fam4 && this.state.view === 'cards'),
+        showCheck: this.state.view === 'cards',
         boxStyle: 'width: 24px; height: 24px; box-sizing: border-box; border-radius: 4px; display: flex; align-items: center; justify-content: center; ' + (selected ? 'background: #171c8f; border: 2px solid #171c8f' : 'background: #ffffff; border: 2px solid #adaeae'),
         toggle: () => this.toggle(id),
-        openMenu: () => this.setState({ menu: id }), menuOpen: o === '1' && this.state.menu === id, menuItems,
-        showSide: side.length > 0, side,
-        sideColStyle: o === '2' ? 'position: absolute; top: 0; right: 0; bottom: 0; width: 64px; display: flex; flex-direction: column; background: #f3f3f3; ' + (sideShown ? '' : 'pointer-events: none') : 'width: 64px; flex: none; display: flex; flex-direction: column; background: #f3f3f3; border-left: 1px solid #dcdcda',
-        showPeek: o === '2' && !selMode && !sideShown,
-        openRow: () => { const r = Object.assign({}, this.state.rows || {}); r[id] = true; this.setState({ rows: r }); },
-        peekStyle: 'width: 8px; align-self: stretch; border-radius: 4px 0 0 4px; background: ' + (openish ? 'linear-gradient(#1a771e 0 50%, #c9cacc 50% 100%)' : '#c9cacc'), showFooter: foot.length > 0, foot, footerAsk: o !== '4.1', footerText,
-        bannerHere: this.state.banner === id,
-        wrapStyle: (o === '2' ? 'position: relative; overflow: hidden; margin-bottom: 8px; background: #f3f3f3; ' : 'position: relative; border-bottom: 1px solid #dcdcda; ') + (o === '3' ? 'overflow: hidden; ' : '') + (this.state.menu === id ? 'z-index: 6; ' : '') + (fam4 ? 'margin-bottom: 8px; border-top: 1px solid #dcdcda; ' : ''),
-        rowFlex: 'display: flex; align-items: stretch; position: relative; ' + (o === '2' ? '' : dragging ? 'transform: translateX(' + dx + 'px)' : 'transition: transform 200ms ease'),
-        bodyStyle: 'flex: 1; min-width: 0; position: relative; padding: 16px; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; background: ' + (selected ? '#e9eaf6' : '#ffffff') + (selected && o !== '2' && o !== '4.1' ? '; box-shadow: inset 4px 0 0 #171c8f' : '') + (o === '2' ? '; z-index: 1; border-radius: 0 8px 8px 0; box-shadow: 0 1px 4px #1a2f4d0a, 0 2px 4px #181b5b1a; margin-right: ' + (selMode ? 0 : Math.max(10, Math.min(64, (sideShown ? 64 : 10) - dx))) + 'px' + (dragging ? '' : '; transition: margin-right 200ms ease') : ''),
-        rv: icon(left ? (completed ? 'undo' : pIcon) : sIcon), revIconStyle: 'display: flex; transition: transform 150ms ease; transform: scale(' + ((left ? pastP : pastS) ? 1.25 : 1) + ')',
-        revealing, revealText: left ? (pastP ? 'Release: ' + c.pShort.toLowerCase() : c.pShort) : (pastS ? 'Release: ' + c.sShort.toLowerCase() : c.sShort),
-        revealStyle: 'position: absolute; top: 0; bottom: 0; ' + (left ? 'right: 0; justify-content: flex-end; ' : 'left: 0; ') + 'width: ' + Math.abs(dx) + 'px; display: flex; align-items: center; padding: 0 16px; box-sizing: border-box; overflow: hidden; white-space: nowrap; background: ' + revBg + '; color: ' + revFg,
+        showFooter: foot.length > 0, foot,
+        wrapStyle: 'position: relative; border-bottom: 1px solid #dcdcda; margin-bottom: 8px; border-top: 1px solid #dcdcda; ',
+        rowFlex: 'display: flex; align-items: stretch; position: relative; transition: transform 200ms ease',
+        bodyStyle: 'flex: 1; min-width: 0; position: relative; padding: 16px; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; background: ' + (selected ? '#e9eaf6' : '#ffffff'),
         down: (e) => this.down(id, e), move: (e) => this.move(e), up: () => this.up(),
         rowStyle: 'display: flex; align-items: center; height: 56px; padding: 0 12px 0 16px; font-size: 16px; line-height: 24px; border-bottom: 1px solid #dcdcda; background: ' + (selected ? '#e9eaf6' : '#ffffff') + '; cursor: pointer'
       };
     });
-    const pool = !this.blocking() ? animals.filter((a) => this.allPool().indexOf(a.vid) >= 0) : animals.filter((a) => st[a.vid] === ((Object.keys(sel)[0] && st[Object.keys(sel)[0]]) || 'todo'));
+    const pool = animals.filter((a) => this.allPool().indexOf(a.vid) >= 0);
     const allSelected = pool.length > 0 && pool.every((a) => sel[a.vid]);
     const t = this.state.toast;
     const dr = this.state.draft || this.emptyF(), fl = this.state.flt || this.emptyF();
     const fCount = fl.groups.length + fl.calving.length + (fl.from ? 1 : 0) + (fl.to ? 1 : 0);
     const fChip = (g, k) => { const on = dr[k].indexOf(g) >= 0; return { label: g, on, toggle: () => this.draftToggle(k, g), style: 'height: 40px; padding: 0 16px; border-radius: 999px; font-size: 16px; cursor: pointer; ' + (on ? 'background: #e9eaf6; border: 2px solid #171c8f; color: #171c8f' : 'background: #ffffff; border: 1px solid #dcdcda; color: #2c2f33') }; };
     const slideMode = this.props.bulk === 'Slide';
-    const barShown = o === '4.1' ? (n > 0 || this.state.view === 'table') : fam4;
-    const barH = barShown ? (o === '4.1' ? (n > 0 ? (slideMode ? 197 : 121) : 80) : 53) : 0;
-    const pager = o !== '4.1', pagerH = pager ? 61 : 0, safe = pager ? '' : ' + env(safe-area-inset-bottom)';
+    const barShown = n > 0 || this.state.view === 'table';
+    const barH = barShown ? (n > 0 ? (slideMode ? 197 : 121) : 80) : 0;
     const selIds = Object.keys(sel);
     let agg = 'todo';
     if (selIds.length) {
@@ -838,33 +572,26 @@ class Component extends DCLogic {
       if (ss.every((x) => x === 'inseminated' || x === 'done')) agg = 'done';
       else if (!isHeat && ss.every((x) => x === 'checked')) agg = 'checked';
     }
-    const bulkFoot = o === '4.1' && n > 0 ? this.segs(selIds, agg, btnBase + 'min-width: 64px; ') : [];
+    const bulkFoot = n > 0 ? this.segs(selIds, agg, btnBase + 'min-width: 64px; ') : [];
     const chipDefs = isHeat ? [['todo', 'To do'], ['inseminated', 'Inseminated']] : [['todo', 'To do'], ['checked', 'Checked'], ['done', 'Done']];
     const fOn = (this.state.chips || {})[L] || [];
-    const statusChips = chipDefs.map(([v, lbl]) => { const on = fOn.indexOf(v) >= 0; return { label: lbl, on, toggle: () => this.toggleChip(v), style: 'flex: none; height: 40px; padding: 0 16px; border-radius: 999px; font-family: inherit; font-size: 16px; line-height: 24px; font-weight: 500; white-space: nowrap; cursor: pointer; ' + (on ? 'background: #171c8f; border: 1px solid #171c8f; color: #f7f7f7' : 'background: #ffffff; border: 1px solid #7e81c7; color: #171c8f') }; });
-    const light = fam4;
     const tk = this.state.toast ? this.state.toast.kind : '';
     const TL = { success: ['#f4fff6', '#2c2f33', '#171c8f'], error: ['#fddbdb', '#2c2f33', '#171c8f'], offline: ['#e9eaf6; border: 1px solid #c6c7e5', '#171c8f', '#171c8f'], info: ['#ffffff; border: 1px solid #dcdcda', '#2c2f33', '#171c8f'] }[tk] || ['#ffffff', '#2c2f33', '#171c8f'];
-    const toastBg = light ? TL[0] : !t ? '' : t.kind === 'error' ? '#c30000' : t.kind === 'offline' ? '#171c8f' : t.kind === 'info' ? '#2c2f33' : '#1a771e';
     const dis = n === 0;
-    const hb = (bg, fg) => 'height: 40px; padding: 0 12px; border-radius: 4px; font-size: 14px; font-weight: 700; cursor: pointer; border: 0; ' + (dis ? 'background: #4d51b2; color: #a1a3d5' : 'background: ' + bg + '; color: ' + fg);
-    const ib = (bg, fg) => 'width: 56px; height: 56px; display: flex; align-items: center; justify-content: center; border: 0; padding: 0; cursor: pointer; ' + (dis ? 'background: #4d51b2; color: #a1a3d5' : 'background: ' + bg + '; color: ' + fg);
     const thumb = (k) => 'position: absolute; top: 4px; left: ' + (4 + (this.state.slide === k ? this.state.sdx : 0)) + 'px; width: 44px; height: 44px; border-radius: 4px; display: flex; align-items: center; justify-content: center; touch-action: none; cursor: grab; ' + (this.state.slide === k ? '' : 'transition: left 200ms ease; ') + (k === 'p' ? 'background: #1a771e; color: #ffffff' : 'background: #ffffff; color: #2c2f33; box-shadow: inset 0 0 0 1px #dcdcda');
     const fill = (k) => 'position: absolute; left: 0; top: 0; bottom: 0; width: ' + (this.state.slide === k ? this.state.sdx + 48 : 0) + 'px; background: ' + (k === 'p' ? '#cfe6d0' : '#e3e3e3');
-    const viewBtn = (on) => 'width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border: 0; padding: 0; background: transparent; cursor: pointer; color: ' + (on ? '#171c8f' : '#a8abad');
     return {
-      collapsible: o === '4.1', showSub: o === '4.1' && !!this.state.collapsed,
+      showSub: !!this.state.collapsed,
       subText: 'Action list \u00b7 ' + (fOn.length ? chipDefs.filter(([v]) => fOn.indexOf(v) >= 0).map(([, l]) => l).join(', ') : 'All') + ' \u00b7 ' + animals.length,
-      topBarStyle: 'background: #121672; padding-top: env(safe-area-inset-top); flex: none' + (o === '4.1' ? '; position: relative; z-index: 5' : ''),
+      topBarStyle: 'background: #121672; padding-top: env(safe-area-inset-top); flex: none; position: relative; z-index: 5',
       headWrapStyle: 'position: absolute; top: 0; left: 0; right: 0; transform: translateY(' + (this.state.collapsed ? '-104px' : '0') + '); transition: transform 220ms ease',
       onScroll: (e) => this.onScroll(e),
-      toTop: () => { if (o !== '4.1') return; const el = document.getElementById('lv-scroll'); if (el) el.scrollTo({ top: 0, behavior: 'smooth' }); },
+      toTop: () => { const el = document.getElementById('lv-scroll'); if (el) el.scrollTo({ top: 0, behavior: 'smooth' }); },
       statusChipsB: chipDefs.map(([v, lbl]) => { const on = fOn.indexOf(v) >= 0; return { label: lbl, on, count: this.data().filter((d) => st[d.vid] === v).length, toggle: () => this.toggleChip(v), countStyle: 'font-weight: 400; color: #63666a', style: 'flex: none; display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 ' + (isHeat ? 16 : 12) + 'px; border-radius: 999px; font-family: inherit; font-size: 16px; line-height: 24px; font-weight: 500; white-space: nowrap; cursor: pointer; color: #171c8f; ' + (on ? 'background: #e9eaf6; border: 1px solid #171c8f' : 'background: transparent; border: 1px solid #dcdcda') }; }),
-      viewToggleLabel: this.state.view === 'table' ? 'Switch to card view' : 'Switch to table view', toggleView: () => this.switchView(this.state.view === 'table' ? 'cards' : 'table'),
       shownText: animals.length + (animals.length === 1 ? ' animal' : ' animals'),
       sortText: ({ duration: 'Started at', durationDesc: 'Started at', vid: 'VID', vidDesc: 'VID', status: 'Status', statusDesc: 'Status', value: isHeat ? 'Intensity' : 'Health', valueRev: isHeat ? 'Intensity' : 'Health' })[(this.state.flt || {}).sort || 'duration'], sortAria: 'Change sort order',
       sortUp: ['duration', 'vid', 'status', isHeat ? 'valueRev' : 'value'].indexOf((this.state.flt || {}).sort || 'duration') >= 0, sortDown: ['durationDesc', 'vidDesc', 'statusDesc', isHeat ? 'value' : 'valueRev'].indexOf((this.state.flt || {}).sort) >= 0,
-      sortInFilter: o !== '4.1', sortOpen: !!this.state.sortOpen, openSort: () => this.setState({ sortOpen: true, menu: null }), closeSort: () => this.setState({ sortOpen: false }),
+      sortOpen: !!this.state.sortOpen, openSort: () => this.setState({ sortOpen: true }), closeSort: () => this.setState({ sortOpen: false }),
       sortOpts: [['duration', 'Started at', 1], ['durationDesc', 'Started at', 0], ['vidDesc', 'VID', 0], ['vid', 'VID', 1]].map(([v, lbl, u]) => { const on = ((this.state.flt || {}).sort || 'duration') === v; return { label: lbl, up: !!u, down: !u, on, pick: () => this.setState({ flt: Object.assign({}, this.state.flt || this.emptyF(), { sort: v }), sortOpen: false }), style: 'display: inline-flex; align-items: center; gap: 4px; height: 40px; padding: 0 16px; border-radius: 999px; font-family: inherit; font-size: 16px; line-height: 24px; font-weight: 500; cursor: pointer; ' + (on ? 'background: #171c8f; border: 1px solid #171c8f; color: #f7f7f7' : 'background: #ffffff; border: 1px solid #dcdcda; color: #2c2f33') }; }),
       viewTable: () => this.switchView('table'), viewCards: () => this.switchView('cards'),
       vTableStyle: 'width: 32px; height: 40px; display: flex; align-items: center; justify-content: center; padding: 0; border: 0; background: transparent; cursor: pointer; color: ' + (this.state.view === 'table' ? '#171c8f' : '#adaeae'), vCardStyle: 'width: 32px; height: 40px; display: flex; align-items: center; justify-content: center; padding: 0; border: 0; background: transparent; cursor: pointer; color: ' + (this.state.view === 'table' ? '#adaeae' : '#171c8f'),
@@ -877,50 +604,31 @@ class Component extends DCLogic {
       filterBtnB: 'position: relative; width: 40px; height: 40px; flex: none; display: flex; align-items: center; justify-content: center; padding: 0; border-radius: 999px; cursor: pointer; color: #171c8f; ' + (fCount > 0 ? 'border: 1px solid #171c8f; background: #e9eaf6' : 'border: 1px solid #dcdcda; background: transparent'),
       selAllBtnStyle: 'display: inline-flex; align-items: center; gap: 4px; height: 36px; box-sizing: border-box; padding: 0 12px; border-radius: 4px; font-family: inherit; font-size: 14px; line-height: 18px; font-weight: 700; white-space: nowrap; cursor: pointer; ' + (allSelected ? 'border: 1px solid #7e81c7; background: #ffffff; color: #171c8f' : 'border: 1px solid #171c8f; background: #171c8f; color: #f7f7f7'),
       toastKey: this.state.toastKey || 0,
-      title: c.title, tab: c.tab, count: o === '4.1' ? this.data().filter((d) => st[d.vid] !== 'ignored').length : animals.length, isHeat, isHealth: !isHeat,
-      animals, cardView: !fam4 || this.state.view === 'cards', tableView: fam4 && this.state.view === 'table',
-      selHeader: selMode, normalHeader: !selMode, showSelectIcon: !fam4, textBulk: selMode && o !== '2', iconBulk: selMode && o === '2',
-      showTabs: !selMode && o !== '4.1', showCounts: true, showChipFilters: false, showSelectAllRow: selMode, showViewRow: !selMode && o !== '4.1', showViewToggles: fam4,
-      selCount: n, selText: n + ' selected', countText: animals.length + ' animals', noSel: dis, pShort: c.pShort, sShort: c.sShort, pLabel: c.pLabel, sLabel: c.sLabel, pVerb: c.pVerb, sVerb: c.sVerb, slidePText: 'Slide to ' + c.pVerb, slideSText: 'Slide to ' + c.sVerb,
-      bulkPStyle: hb('#ffffff', '#171c8f'), bulkSStyle: hb('#ffffff', '#171c8f'),
-      bulkPIconStyle: ib('#1a771e', '#ffffff'), bulkSIconStyle: ib('#ffffff', '#2c2f33'),
-      bulkP: () => this.apply(Object.keys(this.state.sel || {}), c.p), bulkS: () => this.apply(Object.keys(this.state.sel || {}), c.s),
-      enterSelect: () => this.setState({ sel: {}, menu: null }), exitSelect: () => this.setState({ sel: null, banner: null }),
-      openFilter: () => this.setState({ filterOpen: true, draft: JSON.parse(JSON.stringify(this.state.flt || this.emptyF())), menu: null }),
+      title: c.title, tab: c.tab, count: this.data().filter((d) => st[d.vid] !== 'ignored').length,
+      animals, cardView: this.state.view === 'cards', tableView: this.state.view === 'table',
+      noSel: dis, slidePText: 'Slide to ' + c.pVerb, slideSText: 'Slide to ' + c.sVerb,
+      openFilter: () => this.setState({ filterOpen: true, draft: JSON.parse(JSON.stringify(this.state.flt || this.emptyF())) }),
       closeFilter: () => this.setState({ filterOpen: false }),
       applyFilter: () => { const d = this.state.draft || this.emptyF(), was = (this.state.flt || this.emptyF()); const sorted = (d.sort || 'duration') !== (was.sort || 'duration'); const k0 = was.groups.length + was.calving.length + (was.from ? 1 : 0) + (was.to ? 1 : 0); this.setState({ flt: d, filterOpen: false }); const k = d.groups.length + d.calving.length + (d.from ? 1 : 0) + (d.to ? 1 : 0); const sl = { duration: 'duration', value: isHeat ? 'intensity' : 'health', vid: 'animal number' }[d.sort || 'duration']; this.say({ kind: 'info', text: k ? k + (k === 1 ? ' filter' : ' filters') + ' applied' + (sorted ? ', sorted by ' + sl + '.' : '.') : sorted ? 'Sorted by ' + sl + '.' : k0 ? 'Filters cleared.' : 'No filters applied.' }); },
       filterOpen: !!this.state.filterOpen,
       clearRules: () => {}, clearGroups: () => this.draftSet('groups', []), clearCalving: () => { const d = Object.assign({}, this.state.draft || this.emptyF(), { calving: [], from: '', to: '' }); this.setState({ draft: d }); },
-      sortChips: [['duration', 'Duration'], ['value', isHeat ? 'Intensity' : 'Health'], ['vid', 'Animal number']].map(([v, lbl]) => { const on = (dr.sort || 'duration') === v; return { label: lbl, on, toggle: () => this.draftSet('sort', v), style: 'height: 40px; padding: 0 16px; border-radius: 999px; font-family: inherit; font-size: 16px; cursor: pointer; ' + (on ? 'background: #e9eaf6; border: 2px solid #171c8f; color: #171c8f' : 'background: #ffffff; border: 1px solid #dcdcda; color: #2c2f33') }; }),
       groupChips: ['Default group', 'Males', 'Young stock'].map((g) => fChip(g, 'groups')),
       calvingChips: ['0–30 days', '30–60 days', '60–120 days', '120–200 days', '200+ days'].map((g) => fChip(g, 'calving')),
       fFrom: dr.from, fTo: dr.to, setFrom: (e) => this.draftSet('from', e.target.value), setTo: (e) => this.draftSet('to', e.target.value),
       filterLabel: fCount ? 'Filters, ' + fCount + ' applied' : 'Filters',
-      filterBtnStyle: 'position: relative; width: 40px; height: 40px; flex: none; border-radius: 999px; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; color: #171c8f; ' + (fCount ? 'background: #e9eaf6; border: 1px solid #7e81c7' : 'background: #ffffff; border: 1px solid #7e81c7'),
       hasFilters: fCount > 0, fCountText: String(fCount),
       selectAll: () => this.selectAll(), allSelected,
-      selectAllText: (() => { const f = (this.state.chips || {})[L] || []; const k = this.allPool().length; if (allSelected) return 'Deselect all'; return (f.length === 1 ? 'Select all' : 'Select all to do') + ' (' + k + ')'; })(), clearSel: () => this.setState({ sel: null, banner: null }),
+      selectAllText: (() => { const f = (this.state.chips || {})[L] || []; const k = this.allPool().length; if (allSelected) return 'Deselect all'; return (f.length === 1 ? 'Select all' : 'Select all to do') + ' (' + k + ')'; })(), clearSel: () => this.setState({ sel: null }),
       selectAllBox: 'width: 24px; height: 24px; box-sizing: border-box; border-radius: 4px; display: flex; align-items: center; justify-content: center; ' + (allSelected ? 'background: #171c8f; border: 2px solid #171c8f' : 'background: #ffffff; border: 2px solid #888c8d'),
-      showSideToggle: o === '2', sideOpen: !!this.state.sideOpen,
-      sideToggleLabel: this.state.sideOpen ? 'Hide action buttons' : 'Show action buttons',
-      toggleSide: () => this.setState({ sideOpen: !this.state.sideOpen, rows: {} }),
-      sideToggleStyle: 'width: 44px; height: 44px; flex: none; display: flex; align-items: center; justify-content: center; border: 0; padding: 0; border-radius: 4px; cursor: pointer; color: #171c8f; background: ' + (this.state.sideOpen ? '#d7d8ee' : 'transparent'),
-      showTable: () => this.switchView('table'), showCards: () => this.switchView('cards'),
       viewAnimStyle: this.state.vIn ? 'opacity: 0; transform: translateY(12px) scale(0.98); transform-origin: top center' : 'opacity: 1; transform: none; transform-origin: top center; transition: opacity 240ms ease-out, transform 240ms ease-out',
-      tableBtnStyle: viewBtn(this.state.view === 'table'), cardBtnStyle: viewBtn(this.state.view === 'cards'),
-      bannerText: "Can't select animals with a different status",
-      menuOpen: this.state.menu !== null, closeMenu: () => this.setState({ menu: null }),
-      showPager: pager, barWrapStyle: 'flex: none; background: #ffffff; z-index: 3; ' + (pager ? 'border-top: 1px solid #dcdcda; box-shadow: 0 -4px 24px #181b5b1a' : 'position: relative; border-radius: 20px 20px 0 0; overflow: hidden; margin-top: -20px; box-shadow: 0 -8px 28px #00000040, 0 -1px 4px #0000001f; padding-bottom: env(safe-area-inset-bottom)'),
-      barRowStyle: o === '4.1' ? 'display: flex; align-items: center; justify-content: space-between; padding: 24px 16px 20px' : 'display: flex; align-items: stretch; height: 52px', selAllWrapStyle: 'display: flex; align-items: center; padding: 0 ' + (o === '4.1' ? '0' : '8px'), showBar: barShown, barSimple: o === '4' || n === 0, barSlide: o === '4.1' && n > 0 && slideMode, barTap: o === '4.1' && n > 0 && !slideMode, bulkFoot, statusChips, showStatusChips: true, showDuration: false, barActions: o === '4' && n > 0,
+      barWrapStyle: 'flex: none; background: #ffffff; z-index: 3; position: relative; border-radius: 20px 20px 0 0; overflow: hidden; margin-top: -20px; box-shadow: 0 -8px 28px #00000040, 0 -1px 4px #0000001f; padding-bottom: env(safe-area-inset-bottom)',
+      barRowStyle: 'display: flex; align-items: center; justify-content: space-between; padding: 24px 16px 20px', selAllWrapStyle: 'display: flex; align-items: center; padding: 0 0', showBar: barShown, barSimple: n === 0, barSlide: n > 0 && slideMode, barTap: n > 0 && !slideMode, bulkFoot,
       barLabel: n === 0 ? 'No animals selected' : n + (n === 1 ? ' animal' : ' animals') + ' selected',
-      barLabelStyle: o === '4.1' ? 'flex: 1; font-size: 16px; line-height: 24px; font-weight: 500; color: #101820' : 'flex: 1; display: flex; align-items: center; padding: 0 ' + (n > 0 && o === '4' ? '4px' : '16px') + '; font-size: 14px; ' + (n > 0 && o === '4' ? 'background: #121672; color: #f7f7f7' : 'color: #2c2f33'),
+      barLabelStyle: 'flex: 1; font-size: 16px; line-height: 24px; font-weight: 500; color: #101820',
       slideDownP: (e) => this.slideDown('p', e), slideDownS: (e) => this.slideDown('s', e), slideMove: (e) => this.slideMove(e), slideUp: () => this.slideUp(),
       slidePThumb: thumb('p'), slideSThumb: thumb('s'), slidePFill: fill('p'), slideSFill: fill('s'),
-      showHint: o === '3' && this.state.hint && !t && !selMode,
-      hintText: isHeat ? 'Swipe left: inseminated · Swipe right: ignore · Hold: select' : 'Swipe left: done · Swipe right: checked · Hold: select',
-      hintStyle: 'position: absolute; left: 24px; right: 24px; bottom: 64px; padding: 8px 12px; border-radius: 999px; background: rgba(44,47,51,0.88); color: #ffffff; font-size: 12px; text-align: center; z-index: 8; pointer-events: none',
-      hasToast: !!t, toastOk: light && tk === 'success', toastErr: light && tk === 'error', toastBtnStyle: light ? 'align-self: stretch; min-height: 32px; margin: 0; padding: 0 0 0 12px; border: 0; border-left: 1px solid #dcdcda; border-radius: 0; background: transparent; color: ' + TL[2] + '; font-family: inherit; font-size: 14px; line-height: 18px; font-weight: 500; text-decoration: underline; cursor: pointer' : 'height: 40px; padding: 0 8px; border: 0; border-left: 1px solid rgba(255,255,255,0.4); background: transparent; color: #ffffff; font-size: 14px; font-weight: 700; cursor: pointer', toastText: t ? t.text : '', toastHasAction: !!(t && t.action), toastAction: t ? t.action : '', toastRun: () => { if (t && t.run) t.run(); },
-      toastStyle: 'position: absolute; left: 16px; right: 16px; bottom: calc(' + (pagerH + barH + 12) + 'px' + safe + '); display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 8px 16px; box-sizing: border-box; border-radius: 4px; box-shadow: 0 8px 28px #00000040, 0 2px 6px #00000026; z-index: 9; color: ' + (light ? TL[1] : '#ffffff') + '; background: ' + toastBg
+      hasToast: !!t, toastOk: tk === 'success', toastErr: tk === 'error', toastBtnStyle: 'align-self: stretch; min-height: 32px; margin: 0; padding: 0 0 0 12px; border: 0; border-left: 1px solid #dcdcda; border-radius: 0; background: transparent; color: ' + TL[2] + '; font-family: inherit; font-size: 14px; line-height: 18px; font-weight: 500; text-decoration: underline; cursor: pointer', toastText: t ? t.text : '', toastHasAction: !!(t && t.action), toastAction: t ? t.action : '', toastRun: () => { if (t && t.run) t.run(); },
+      toastStyle: 'position: absolute; left: 16px; right: 16px; bottom: calc(' + (barH + 12) + 'px + env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 8px 16px; box-sizing: border-box; border-radius: 4px; box-shadow: 0 8px 28px #00000040, 0 2px 6px #00000026; z-index: 9; color: ' + TL[1] + '; background: ' + TL[0]
     };
   }
 }
@@ -929,11 +637,10 @@ class Component extends DCLogic {
   function params() { const h = new URLSearchParams(location.hash.slice(1)); return h; }
   function start() {
     const h = params();
-    if (!h.get('o')) { document.getElementById('menu').hidden = false; return; }
+    if (!h.get('l')) { document.getElementById('menu').hidden = false; return; }
     const { createApp, reactive, watchEffect } = Vue;
-    const props = reactive({ option: h.get('o'), list: h.get('l') || 'heat', network: ({ offline: 'No connection', error: 'Server error' })[h.get('net')] || 'Online', bulk: h.get('bulk') || 'Tap' });
+    const props = reactive({ list: h.get('l') || 'heat', network: ({ offline: 'No connection', error: 'Server error' })[h.get('net')] || 'Online', bulk: h.get('bulk') || 'Tap' });
     const comp = new Component(props);
-    if (comp.opt() === '4.1') comp.state.chips = { heat: ['todo'], health: ['todo'] };
     comp.props = props; comp.state = reactive(comp.state);
     createApp({
       template: '#tpl',
