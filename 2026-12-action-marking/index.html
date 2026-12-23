@@ -68,7 +68,7 @@
 </div>
 </div>
 <div id="lv-scroll" @scroll.passive="onScroll" style="flex: 1; overflow-y: auto; overflow-x: hidden; position: relative; scrollbar-width: none; -ms-overflow-style: none; overscroll-behavior: contain">
-<div style="height: 144px"></div><div :style="viewAnimStyle">
+<div :style="headSpaceStyle"></div><div :style="viewAnimStyle">
 <template v-if="tableView">
 <div style="display: flex; align-items: center; height: 48px; padding: 0 12px 0 16px; font-size: 14px; color: #63666a; background: #ffffff; border-bottom: 1px solid #dcdcda">
 <template v-for="c in cols"><button :aria-label="c.aria" @click="c.run" :style="c.style">{{c.label}}<template v-if="c.up"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4"/><path d="M5.5 10.5L12 4l6.5 6.5"/></svg></template><template v-if="c.down"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16"/><path d="M5.5 13.5L12 20l6.5-6.5"/></svg></template></button></template>
@@ -617,6 +617,7 @@ class Component extends DCLogic {
       showSub: !!this.state.collapsed,
       subText: 'Action list \u00b7 ' + (fOn.length ? chipDefs.filter(([v]) => fOn.indexOf(v) >= 0).map(([, l]) => l).join(', ') : 'All') + ' \u00b7 ' + animals.length,
       topBarStyle: 'background: #121672; padding-top: env(safe-area-inset-top); flex: none; position: relative; z-index: 5',
+      headSpaceStyle: v2 ? 'height: 155px' : 'height: 144px',
       headWrapStyle: 'position: absolute; top: 0; left: 0; right: 0; transform: translateY(' + (this.state.collapsed ? '-104px' : '0') + '); transition: transform 220ms ease',
       onScroll: (e) => this.onScroll(e),
       toTop: () => { const el = document.getElementById('lv-scroll'); if (el) el.scrollTo({ top: 0, behavior: 'smooth' }); },
