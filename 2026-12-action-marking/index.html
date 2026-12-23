@@ -40,6 +40,7 @@
 <div style="display: flex; align-items: center; gap: 4px; min-height: 60px; padding: 0 8px">
 <button aria-label="Back" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; background: transparent; border: 0; color: #f7f7f7; padding: 0; cursor: pointer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></button>
 <div @click="toTop" style="flex: 1; min-width: 0; padding-left: 4px; color: #f7f7f7"><div style="font-size: 18px; line-height: 26px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{title}}</div><template v-if="showSub"><div style="font-size: 14px; line-height: 18px; opacity: 0.85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{subText}}</div></template></div>
+<template v-if="helpBtn"><button aria-label="What the buttons do" :aria-pressed="showHint" @click="toggleHint" style="width: 40px; height: 48px; display: flex; align-items: center; justify-content: center; background: transparent; border: 0; color: #f7f7f7; padding: 0; cursor: pointer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-.9.6-1.5 1.1-1.5 2.2"/><path d="M12 17h.01"/></svg></button></template>
 <button aria-label="Search" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; background: transparent; border: 0; color: #f7f7f7; padding: 0; cursor: pointer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
 </div>
 </div>
@@ -69,6 +70,14 @@
 </div>
 <div id="lv-scroll" @scroll.passive="onScroll" style="flex: 1; overflow-y: auto; overflow-x: hidden; position: relative; scrollbar-width: none; -ms-overflow-style: none; overscroll-behavior: contain">
 <div :style="headSpaceStyle"></div><div :style="viewAnimStyle">
+<template v-if="showHint">
+<div role="note" style="display: flex; align-items: flex-start; gap: 8px; margin-bottom: 8px; padding: 12px 4px 12px 16px; background: #e9eaf6; border-bottom: 1px solid #c6c7e5; font-size: 14px; line-height: 20px; color: #171c8f">
+<div style="flex: 1; display: flex; flex-direction: column; gap: 8px">
+<template v-for="hi in hintItems"><div style="display: flex; align-items: center; gap: 10px"><span :style="hi.box"><template v-if="hi.iSkip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l9 7-9 7z"/><path d="M18.5 5v14"/></svg></template><template v-if="hi.iInsem"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4.5l5 5M15.5 3.5a2.1 2.1 0 013 0l2 2a2.1 2.1 0 010 3L18 11l-5-5z"/><path d="M14 7.5L5 16.5V19h2.5l9-9"/></svg></template><template v-if="hi.iEyeOff"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10.8 10.8 0 0112 5c6.5 0 10 7 10 7a17 17 0 01-3.2 4M6.6 6.6C3.7 8.4 2 12 2 12s3.5 7 10 7a9.7 9.7 0 005.4-1.6M9.9 9.9a3 3 0 004.2 4.2"/></svg></template><template v-if="hi.iHealth"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M12 10.5v6M9 13.5h6"/></svg></template><template v-if="hi.iCheck"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></template></span><span>{{hi.text}}</span></div></template>
+</div>
+<button aria-label="Close hint" @click="dismissHint" style="flex: none; width: 44px; height: 44px; margin-top: -8px; display: flex; align-items: center; justify-content: center; border: 0; padding: 0; background: transparent; color: #171c8f; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+</template>
 <template v-if="tableView">
 <div style="display: flex; align-items: center; height: 48px; padding: 0 12px 0 16px; font-size: 14px; color: #63666a; background: #ffffff; border-bottom: 1px solid #dcdcda">
 <template v-for="c in cols"><button :aria-label="c.aria" @click="c.run" :style="c.style">{{c.label}}<template v-if="c.up"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4"/><path d="M5.5 10.5L12 4l6.5 6.5"/></svg></template><template v-if="c.down"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16"/><path d="M5.5 13.5L12 20l6.5-6.5"/></svg></template></button></template>
@@ -84,14 +93,6 @@
 </template>
 
 <template v-if="cardView">
-<template v-if="showHint">
-<div role="note" style="display: flex; align-items: flex-start; gap: 8px; margin-bottom: 8px; padding: 12px 4px 12px 16px; background: #e9eaf6; border-bottom: 1px solid #c6c7e5; font-size: 14px; line-height: 20px; color: #171c8f">
-<div style="flex: 1; display: flex; flex-direction: column; gap: 8px">
-<template v-for="hi in hintItems"><div style="display: flex; align-items: center; gap: 10px"><span :style="hi.box"><template v-if="hi.iSkip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l9 7-9 7z"/><path d="M18.5 5v14"/></svg></template><template v-if="hi.iInsem"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4.5l5 5M15.5 3.5a2.1 2.1 0 013 0l2 2a2.1 2.1 0 010 3L18 11l-5-5z"/><path d="M14 7.5L5 16.5V19h2.5l9-9"/></svg></template><template v-if="hi.iEyeOff"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10.8 10.8 0 0112 5c6.5 0 10 7 10 7a17 17 0 01-3.2 4M6.6 6.6C3.7 8.4 2 12 2 12s3.5 7 10 7a9.7 9.7 0 005.4-1.6M9.9 9.9a3 3 0 004.2 4.2"/></svg></template><template v-if="hi.iHealth"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M12 10.5v6M9 13.5h6"/></svg></template><template v-if="hi.iCheck"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></template></span><span>{{hi.text}}</span></div></template>
-</div>
-<button aria-label="Close hint" @click="dismissHint" style="flex: none; width: 44px; height: 44px; margin-top: -8px; display: flex; align-items: center; justify-content: center; border: 0; padding: 0; background: transparent; color: #171c8f; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-</div>
-</template>
 <template v-for="a in animals">
 <div :style="a.wrapStyle">
 <div :style="a.rowFlex">
@@ -388,7 +389,7 @@ class Component extends DCLogic {
       st: { heat: { '601': 'todo', '1043': 'todo', '2217': 'todo', '388': 'inseminated', '745': 'todo', '1290': 'todo' },
             health: { '601': 'todo', '1043': 'checked', '2217': 'todo', '388': 'done', '745': 'todo', '1290': 'checked' } },
       pend: { heat: {}, health: {} }, chips: { heat: ['todo'], health: props.version === 2 ? [] : ['todo'] },
-      sel: null, toast: null, view: 'cards', slide: null, sdx: 0, collapsed: false, hintOff: false, dnb: null
+      sel: null, toast: null, view: 'cards', slide: null, sdx: 0, collapsed: false, hintOff: false, hintOn: false, dnb: null
     };
     this.drag = null; this.sl = null; this.timers = {};
   }
@@ -464,7 +465,7 @@ class Component extends DCLogic {
     elig.forEach((id) => { nst[id] = status; if (net === 'No connection') np[id] = true; else delete np[id]; });
     const S = Object.assign({}, this.state.st), P = Object.assign({}, this.state.pend);
     S[L] = nst; P[L] = np;
-    this.setState({ st: S, pend: P, sel: null, hintOff: true });
+    this.setState({ st: S, pend: P, sel: null, hintOff: true, hintOn: false });
     let text = msg ? who + msg : status === 'dnb' ? who + ' marked as do not breed and taken off the heat lists.' : status === 'ignored' ? (this.v2() ? who + ' ignored for this heat and removed from the list. Returns next cycle.' : who + ' ignored and removed from the action list.') : who + ' marked as ' + w + '.';
     if (skipped) text += ' ' + skipped + ' already ' + w + ', skipped.';
     if (net === 'No connection') text = (status === 'ignored' ? who + ' removed from the action list. ' : who + ' saved. ') + 'Syncs when you’re back online.';
@@ -640,7 +641,7 @@ class Component extends DCLogic {
           info: [['Group', 'Default group'], ['VID', a.vid], ['EID', String(982000123450000 + n)], ['LID', 'None'], ['Age', a.kind === 'Heifer' ? '14 months' : (3 + n % 6) + ' years'], ['Gender', 'Female'], ['Active tag', (0x84c5c000 + n).toString(16)]].map(([l, v]) => ({ l, v })) }); })(),
       filterBtnB: 'position: relative; width: 40px; height: 40px; flex: none; display: flex; align-items: center; justify-content: center; padding: 0; border-radius: 999px; cursor: pointer; color: #171c8f; ' + (fCount > 0 ? 'border: 1px solid #171c8f; background: #e9eaf6' : 'border: 1px solid #dcdcda; background: transparent'),
       selAllBtnStyle: 'display: inline-flex; align-items: center; gap: 4px; height: 36px; box-sizing: border-box; padding: 0 12px; border-radius: 4px; font-family: inherit; font-size: 14px; line-height: 18px; font-weight: 700; white-space: nowrap; cursor: pointer; ' + (allSelected ? 'border: 1px solid #7e81c7; background: #ffffff; color: #171c8f' : 'border: 1px solid #171c8f; background: #171c8f; color: #f7f7f7'),
-      showHint: v2 && !this.state.hintOff && this.state.view === 'cards' && n === 0 && (fOn.length === 0 || fOn[0] === 'todo') && animals.length > 0, dismissHint: () => this.setState({ hintOff: true }),
+      helpBtn: v2, showHint: v2 && (this.state.hintOn || (!this.state.hintOff && this.state.view === 'cards' && n === 0 && (fOn.length === 0 || fOn[0] === 'todo') && animals.length > 0)), dismissHint: () => this.setState({ hintOff: true, hintOn: false }), toggleHint: () => { const on = this.state.hintOn || (!this.state.hintOff && this.state.view === 'cards' && n === 0 && (fOn.length === 0 || fOn[0] === 'todo') && animals.length > 0); this.setState({ hintOn: !on, hintOff: on, collapsed: false }); if (!on) { const sc = document.getElementById('lv-scroll'); if (sc) sc.scrollTop = 0; } },
       hintItems: (() => { const bx = (c) => 'flex: none; width: 36px; height: 28px; border-radius: 4px; display: flex; align-items: center; justify-content: center; ' + c, it = (k, c, text) => ({ iSkip: k === 'skip', iInsem: k === 'insem', iHealth: k === 'health', iEyeOff: k === 'eyeoff', iCheck: k === 'check', box: bx(c), text }); const grey = 'background: #dcdcda; color: #2c2f33', green = 'background: #1a771e; color: #ffffff', blue = 'background: #00aae8; color: #1b1c1e'; return isHeat ? [it('eyeoff', grey, 'Ignore this heat: removes her from the list. She returns next cycle.'), it('insem', green, 'Inseminated.')] : [it('eyeoff', grey, 'Ignore health issue: removes her from the list.'), it('health', blue, 'Needs treatment: moves her to To treat.'), it('check', green, 'Treated: moves her to Done.')]; })(),
       dnbOpen: !!this.state.dnb, dnbTitle: 'Mark ' + this.state.dnb + ' as do not breed?', askDnb: () => this.setState({ dnb: this.state.detail }), closeDnb: () => this.setState({ dnb: null }), confirmDnb: () => { const id = this.state.dnb; this.setState({ dnb: null, detail: null }); this.apply([id], 'dnb'); },
       toastKey: this.state.toastKey || 0,
