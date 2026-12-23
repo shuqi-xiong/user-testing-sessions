@@ -28,7 +28,8 @@
 </head><body>
 <div id="menu" hidden>
 <h1>Action marking prototype</h1><p>Pick a list. Reload the page to start over.</p>
-<a href="#l=heat">Heat</a><a href="#l=health">Health</a>
+<h2>Version 1 &middot; tested with Michael, December 2026</h2><a href="#l=heat">Heat</a><a href="#l=health">Health</a>
+<h2>Version 2 &middot; after his feedback</h2><a href="#l=heat&v=2">Heat</a><a href="#l=health&v=2">Health</a>
 </div>
 <div id="app"></div>
 <template id="tpl">
@@ -83,6 +84,14 @@
 </template>
 
 <template v-if="cardView">
+<template v-if="showHint">
+<div role="note" style="display: flex; align-items: flex-start; gap: 8px; margin-bottom: 8px; padding: 12px 4px 12px 16px; background: #e9eaf6; border-bottom: 1px solid #c6c7e5; font-size: 14px; line-height: 20px; color: #171c8f">
+<div style="flex: 1; display: flex; flex-direction: column; gap: 8px">
+<template v-for="hi in hintItems"><div style="display: flex; align-items: center; gap: 10px"><span :style="hi.box"><template v-if="hi.iSkip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l9 7-9 7z"/><path d="M18.5 5v14"/></svg></template><template v-if="hi.iInsem"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4.5l5 5M15.5 3.5a2.1 2.1 0 013 0l2 2a2.1 2.1 0 010 3L18 11l-5-5z"/><path d="M14 7.5L5 16.5V19h2.5l9-9"/></svg></template><template v-if="hi.iHealth"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M12 10.5v6M9 13.5h6"/></svg></template><template v-if="hi.iCheck"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></template></span><span>{{hi.text}}</span></div></template>
+</div>
+<button aria-label="Close hint" @click="dismissHint" style="flex: none; width: 44px; height: 44px; margin-top: -8px; display: flex; align-items: center; justify-content: center; border: 0; padding: 0; background: transparent; color: #171c8f; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+</template>
 <template v-for="a in animals">
 <div :style="a.wrapStyle">
 <div :style="a.rowFlex">
@@ -151,6 +160,7 @@
 <template v-if="f.iEye"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></template>
 <template v-if="f.iEyeOff"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10.8 10.8 0 0112 5c6.5 0 10 7 10 7a17 17 0 01-3.2 4M6.6 6.6C3.7 8.4 2 12 2 12s3.5 7 10 7a9.7 9.7 0 005.4-1.6M9.9 9.9a3 3 0 004.2 4.2"/></svg></template>
 <template v-if="f.iHealth"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M12 10.5v6M9 13.5h6"/></svg></template>
+<template v-if="f.iSkip"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l9 7-9 7z"/><path d="M18.5 5v14"/></svg></template>
 <template v-if="f.iUndo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 010 11H11"/></svg></template>
 </button>
 </template>
@@ -186,6 +196,7 @@
 <template v-if="f.iEye"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></template>
 <template v-if="f.iEyeOff"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10.8 10.8 0 0112 5c6.5 0 10 7 10 7a17 17 0 01-3.2 4M6.6 6.6C3.7 8.4 2 12 2 12s3.5 7 10 7a9.7 9.7 0 005.4-1.6M9.9 9.9a3 3 0 004.2 4.2"/></svg></template>
 <template v-if="f.iHealth"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M12 10.5v6M9 13.5h6"/></svg></template>
+<template v-if="f.iSkip"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l9 7-9 7z"/><path d="M18.5 5v14"/></svg></template>
 <template v-if="f.iUndo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 010 11H11"/></svg></template>
 </button>
 </template>
@@ -283,6 +294,7 @@
 </div>
 </section>
 </template>
+<template v-if="d.showDnb"><div style="padding: 20px 12px 0"><button @click="askDnb" style="width: 100%; height: 48px; border-radius: 4px; border: 1px solid #c30000; background: #ffffff; color: #c30000; font-family: inherit; font-size: 16px; line-height: 24px; font-weight: 700; cursor: pointer">Do not breed</button><div style="padding: 8px 4px 0; font-size: 14px; line-height: 20px; color: #63666a">Takes her off the heat lists until you change it. To leave out this heat only, use skip on the list.</div></div></template>
 <div style="background: #f7f7f7; padding: 0 12px 24px">
 <h2 style="margin: 0; padding: 24px 8px 12px; font-size: 20px; line-height: 28px; font-weight: 700; color: #2c2f33">History</h2>
 <div style="background: #ffffff; border-radius: 4px; box-shadow: 0 1px 4px #1a2f4d0a, 0 2px 4px #181b5b1a; overflow: hidden">
@@ -296,6 +308,16 @@
 <template v-for="r in d.info"><div style="display: flex; align-items: center; gap: 12px; min-height: 56px; box-sizing: border-box; padding: 8px 16px; border-bottom: 1px solid #dcdcda"><div style="flex: 1; min-width: 0"><div style="font-size: 16px; line-height: 24px">{{r.l}}</div></div><span style="font-size: 16px; text-align: right">{{r.v}}</span></div></template>
 </div>
 </div>
+</div>
+</div>
+</template>
+<template v-if="dnbOpen">
+<div style="position: absolute; inset: 0; z-index: 25; display: flex; flex-direction: column; justify-content: flex-end">
+<button aria-label="Cancel" @click="closeDnb" style="position: absolute; inset: 0; border: 0; padding: 0; background: rgba(32, 34, 37, 0.48); cursor: default"></button>
+<div role="dialog" aria-label="Do not breed" style="position: relative; background: #ffffff; border-radius: 20px 20px 0 0; box-shadow: 0 -4px 24px #181b5b29; padding: 24px 16px calc(24px + env(safe-area-inset-bottom))">
+<div style="font-size: 20px; line-height: 28px; font-weight: 700; color: #202225">{{dnbTitle}}</div>
+<div style="margin-top: 8px; font-size: 16px; line-height: 24px; color: #2c2f33">She will no longer show on the heat lists. You can change this later on her page.</div>
+<div style="display: flex; gap: 12px; margin-top: 24px"><button @click="closeDnb" style="flex: 1; height: 48px; border-radius: 4px; border: 1px solid #7e81c7; background: #ffffff; color: #171c8f; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer">Cancel</button><button @click="confirmDnb" style="flex: 1; height: 48px; border-radius: 4px; border: 0; background: #c30000; color: #ffffff; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer">Do not breed</button></div>
 </div>
 </div>
 </template>
@@ -366,11 +388,12 @@ class Component extends DCLogic {
       st: { heat: { '601': 'todo', '1043': 'todo', '2217': 'todo', '388': 'inseminated', '745': 'todo', '1290': 'todo' },
             health: { '601': 'todo', '1043': 'checked', '2217': 'todo', '388': 'done', '745': 'todo', '1290': 'checked' } },
       pend: { heat: {}, health: {} }, chips: { heat: ['todo'], health: ['todo'] },
-      sel: null, toast: null, view: 'cards', slide: null, sdx: 0, collapsed: false
+      sel: null, toast: null, view: 'cards', slide: null, sdx: 0, collapsed: false, hintOff: false, dnb: null
     };
     this.drag = null; this.sl = null; this.timers = {};
   }
   componentWillUnmount() { Object.keys(this.timers).forEach((k) => clearTimeout(this.timers[k])); }
+  v2() { return this.props.version === 2; }
   lst() { return this.props.list === 'health' ? 'health' : 'heat'; }
   net() { return this.props.network ?? 'Online'; }
   cfg() {
@@ -398,7 +421,7 @@ class Component extends DCLogic {
   }
   visible() {
     const L = this.lst(), st = this.state.st[L], f = (this.state.chips || {})[L] || [];
-    const rows = this.data().filter((d) => st[d.vid] !== 'ignored' && (!f.length || f.indexOf(st[d.vid]) >= 0));
+    const rows = this.data().filter((d) => st[d.vid] !== 'ignored' && st[d.vid] !== 'dnb' && (!f.length || f.indexOf(st[d.vid]) >= 0));
     const so = (this.state.flt || {}).sort || 'duration';
     if (so === 'value') rows.sort((a, b) => L === 'heat' ? b.intensity - a.intensity : a.health - b.health);
     if (so === 'vid') rows.sort((a, b) => Number(a.vid) - Number(b.vid));
@@ -418,7 +441,7 @@ class Component extends DCLogic {
     S[L] = Object.assign({}, S[L]); P[L] = Object.assign({}, P[L]);
     ids.forEach((id) => { S[L][id] = 'todo'; delete P[L][id]; });
     this.setState({ st: S, pend: P, sel: null });
-    this.say({ kind: 'info', text: (ids.length === 1 ? ids[0] + ' is' : ids.length + ' animals are') + ' back to To do.' });
+    this.say({ kind: 'info', text: (ids.length === 1 ? ids[0] + ' is' : ids.length + ' animals are') + ' back to ' + (this.v2() && this.lst() === 'health' ? 'To check' : 'To do') + '.' });
   }
   later(k, ms, fn) { clearTimeout(this.timers[k]); this.timers[k] = setTimeout(fn, ms); }
   say(toast) {
@@ -426,14 +449,14 @@ class Component extends DCLogic {
     if (toast.kind === 'error') clearTimeout(this.timers.toast);
     else this.later('toast', 5000, () => this.setState({ toast: null }));
   }
-  word(s) { return { inseminated: 'inseminated', ignored: 'ignored', done: 'done', checked: 'checked', todo: 'To do' }[s]; }
-  apply(ids, status, retry) {
+  word(s) { return { inseminated: 'inseminated', ignored: 'ignored', dnb: 'do not breed', done: 'done', checked: 'checked', todo: 'To do' }[s]; }
+  apply(ids, status, retry, msg) {
     const L = this.lst(), net = this.net(), st = this.state.st[L];
     const elig = ids.filter((id) => st[id] !== status), skipped = ids.length - elig.length, w = this.word(status);
     if (!elig.length) { this.say({ kind: 'info', text: (ids.length === 1 ? ids[0] + ' is' : 'These animals are') + ' already ' + w + '.' }); return; }
     const who = elig.length === 1 ? elig[0] : elig.length + ' animals';
     if (net === 'Server error' && !retry) {
-      this.say({ kind: 'error', text: "Couldn't save " + who + ". The server didn't respond.", action: 'Retry', run: () => this.apply(ids, status, true) });
+      this.say({ kind: 'error', text: "Couldn't save " + who + ". The server didn't respond.", action: 'Retry', run: () => this.apply(ids, status, true, msg) });
       return;
     }
     const prevSt = Object.assign({}, st), prevP = Object.assign({}, this.state.pend[L]);
@@ -441,8 +464,8 @@ class Component extends DCLogic {
     elig.forEach((id) => { nst[id] = status; if (net === 'No connection') np[id] = true; else delete np[id]; });
     const S = Object.assign({}, this.state.st), P = Object.assign({}, this.state.pend);
     S[L] = nst; P[L] = np;
-    this.setState({ st: S, pend: P, sel: null });
-    let text = status === 'ignored' ? who + ' ignored and removed from the action list.' : who + ' marked as ' + w + '.';
+    this.setState({ st: S, pend: P, sel: null, hintOff: true });
+    let text = msg ? who + msg : status === 'dnb' ? who + ' marked as do not breed and taken off the heat lists.' : status === 'ignored' ? (this.v2() ? who + ' skipped for this heat. Back on the list at her next heat.' : who + ' ignored and removed from the action list.') : who + ' marked as ' + w + '.';
     if (skipped) text += ' ' + skipped + ' already ' + w + ', skipped.';
     if (net === 'No connection') text = (status === 'ignored' ? who + ' removed from the action list. ' : who + ' saved. ') + 'Syncs when you’re back online.';
     this.say({ kind: net === 'No connection' ? 'offline' : 'success', text, action: 'Undo', run: () => {
@@ -455,20 +478,23 @@ class Component extends DCLogic {
     const L = this.lst(), S = Object.assign({}, this.state.st), P = Object.assign({}, this.state.pend);
     S[L] = Object.assign({}, S[L]); S[L][id] = 'todo'; P[L] = Object.assign({}, P[L]); delete P[L][id];
     this.setState({ st: S, pend: P });
-    this.say({ kind: 'info', text: id + ' is back to To do.' });
+    this.say({ kind: 'info', text: id + ' is back to ' + (this.v2() && this.lst() === 'health' ? 'To check' : 'To do') + '.' });
   }
   segs(ids, s, seg) {
     const c = this.cfg(), heat = this.lst() === 'heat', one = ids.length === 1;
     const lab = (t) => one ? t + ' ' + ids[0] : t + ' (' + ids.length + ')';
-    const ic = (k) => ({ iInsem: k === 'insem', iTrash: k === 'trash', iCheck: k === 'check', iCheck2: k === 'check2', iEye: k === 'eye', iEyeOff: k === 'eyeoff', iHealth: k === 'health', iUndo: k === 'undo' });
+    const v2 = this.v2();
+    const ic = (k) => ({ iSkip: k === 'skip', iInsem: k === 'insem', iTrash: k === 'trash', iCheck: k === 'check', iCheck2: k === 'check2', iEye: k === 'eye', iEyeOff: k === 'eyeoff', iHealth: k === 'health', iUndo: k === 'undo' });
     const grey = 'background: #dcdcda; color: #2c2f33; ', green = 'background: #1a771e; color: #ffffff; ', blue = 'background: #00aae8; color: #1b1c1e; ';
     const b = (label, run, style, k) => Object.assign({ label: lab(label), run, style: seg + style }, ic(k));
-    const ign = b('Ignore', () => this.apply(ids, 'ignored'), grey + 'flex: 1', 'eyeoff');
+    const ign = b(v2 ? 'Skip this heat' : 'Ignore', () => this.apply(ids, 'ignored'), grey + 'flex: 1', v2 ? 'skip' : 'eyeoff');
     const undo = b('Back to To do', () => (one ? this.reset(ids[0]) : this.resetMany(ids)), grey + 'flex: 0 0 33.34%', 'undo');
     if (heat) {
       if (s === 'todo') return [ign, b(c.pLabel, () => this.apply(ids, 'inseminated'), green + 'flex: 2', 'insem')];
       return [undo];
     }
+    if (s === 'todo' && v2) return [b('Nothing wrong', () => this.apply(ids, 'done', false, ' cleared, nothing wrong.'), grey + 'flex: 1', 'check'), b('Needs treatment', () => this.apply(ids, 'checked', false, ' moved to To treat.'), blue + 'flex: 2', 'health')];
+    if (s === 'checked' && v2) return [b('Back to To check', () => (one ? this.reset(ids[0]) : this.resetMany(ids)), grey + 'flex: 0 0 33.34%', 'undo'), b('Mark as treated', () => this.apply(ids, 'done', false, ' marked as treated.'), green + 'flex: 1', 'check')];
     if (s === 'todo') return [b('Mark as checked', () => this.apply(ids, 'checked'), blue + 'flex: 1', 'check2'), b('Mark as done', () => this.apply(ids, 'done'), green + 'flex: 2', 'health')];
     if (s === 'checked') return [b('Remove checked', () => (one ? this.reset(ids[0]) : this.resetMany(ids)), grey + 'flex: 0 0 33.34%', 'undo'), b('Mark as done', () => this.apply(ids, 'done'), green + 'flex: 1', 'health')];
     return [undo];
@@ -528,7 +554,7 @@ class Component extends DCLogic {
     else if (d < -4) { if (this.state.collapsed) this.setState({ collapsed: false }); }
   }
   renderVals() {
-    const L = this.lst(), c = this.cfg(), st = this.state.st[L], pend = this.state.pend[L];
+    const L = this.lst(), c = this.cfg(), st = this.state.st[L], pend = this.state.pend[L], v2 = this.v2();
     const sel = this.state.sel || {}, n = Object.keys(sel).length;
     const isHeat = L === 'heat';
     const TAG = {
@@ -537,6 +563,7 @@ class Component extends DCLogic {
       checked: 'background: #00aae8; color: #1b1c1e', ignored: 'background: #f3f3f3; color: #63666a; box-shadow: inset 0 0 0 1px #dcdcda'
     };
     const LABEL = { todo: 'To do', inseminated: 'Inseminated', done: 'Done', checked: 'Checked', ignored: 'Ignored' };
+    if (v2 && !isHeat) { LABEL.todo = 'To check'; LABEL.checked = 'To treat'; }
     const DOT = { Rumination: '#b933ad', Feeding: '#0a3cb4', Resting: '#202225', Standing: '#ff6319', Activity: '#a5a000' };
     const btnBase = 'display: flex; align-items: center; justify-content: center; border: 0; padding: 0; cursor: pointer; ';
     const animals = this.visible().map((d) => {
@@ -579,7 +606,7 @@ class Component extends DCLogic {
       else if (!isHeat && ss.every((x) => x === 'checked')) agg = 'checked';
     }
     const bulkFoot = n > 0 ? this.segs(selIds, agg, btnBase + 'min-width: 64px; ') : [];
-    const chipDefs = isHeat ? [['todo', 'To do'], ['inseminated', 'Inseminated']] : [['todo', 'To do'], ['checked', 'Checked'], ['done', 'Done']];
+    const chipDefs = isHeat ? [['todo', 'To do'], ['inseminated', 'Inseminated']] : [['todo', LABEL.todo], ['checked', LABEL.checked], ['done', 'Done']];
     const fOn = (this.state.chips || {})[L] || [];
     const tk = this.state.toast ? this.state.toast.kind : '';
     const TL = { success: ['#f4fff6', '#2c2f33', '#171c8f'], error: ['#fddbdb', '#2c2f33', '#171c8f'], offline: ['#e9eaf6; border: 1px solid #c6c7e5', '#171c8f', '#171c8f'], info: ['#ffffff; border: 1px solid #dcdcda', '#2c2f33', '#171c8f'] }[tk] || ['#ffffff', '#2c2f33', '#171c8f'];
@@ -601,16 +628,20 @@ class Component extends DCLogic {
       sortOpts: [['duration', 'Started at', 1], ['durationDesc', 'Started at', 0], ['vidDesc', 'VID', 0], ['vid', 'VID', 1]].map(([v, lbl, u]) => { const on = ((this.state.flt || {}).sort || 'duration') === v; return { label: lbl, up: !!u, down: !u, on, pick: () => this.setState({ flt: Object.assign({}, this.state.flt || this.emptyF(), { sort: v }), sortOpen: false }), style: 'display: inline-flex; align-items: center; gap: 4px; height: 40px; padding: 0 16px; border-radius: 999px; font-family: inherit; font-size: 16px; line-height: 24px; font-weight: 500; cursor: pointer; ' + (on ? 'background: #171c8f; border: 1px solid #171c8f; color: #f7f7f7' : 'background: #ffffff; border: 1px solid #dcdcda; color: #2c2f33') }; }),
       viewTable: () => this.switchView('table'), viewCards: () => this.switchView('cards'),
       vTableStyle: 'width: 32px; height: 40px; display: flex; align-items: center; justify-content: center; padding: 0; border: 0; background: transparent; cursor: pointer; color: ' + (this.state.view === 'table' ? '#171c8f' : '#adaeae'), vCardStyle: 'width: 32px; height: 40px; display: flex; align-items: center; justify-content: center; padding: 0; border: 0; background: transparent; cursor: pointer; color: ' + (this.state.view === 'table' ? '#adaeae' : '#171c8f'),
+      ...(v2 ? (() => { const sg = (on, r) => 'width: 44px; height: 36px; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; border: 1px solid #171c8f; border-radius: ' + r + '; ' + (on ? 'background: #171c8f; color: #ffffff' : 'background: #ffffff; color: #171c8f'); return { vTableStyle: sg(this.state.view === 'table', '4px 0 0 4px') + '; margin-left: 4px', vCardStyle: sg(this.state.view !== 'table', '0 4px 4px 0') + '; margin-left: -1px' }; })() : {}),
       cols: [['VID', 'vid', 'vidDesc', 'width: 50px', 'vid'], ['Started', 'duration', 'durationDesc', 'width: 72px', 'duration'], isHeat ? ['Intensity', 'valueRev', 'value', 'width: 86px', 'value'] : ['Health', 'value', 'valueRev', 'width: 86px', 'value'], ['Status', 'status', 'statusDesc', 'flex: 1', 'status']].map(([label, kUp, kDown, w, first]) => { const so = (this.state.flt || {}).sort || 'duration', act = so === kUp || so === kDown, other = first === kUp ? kDown : kUp; return { label, aria: 'Sort by ' + label, up: so === kUp, down: so === kDown, run: () => this.setState({ flt: Object.assign({}, this.state.flt || this.emptyF(), { sort: so === first ? other : first }) }), style: 'display: inline-flex; align-items: center; gap: 2px; height: 44px; padding: 0; border: 0; background: transparent; font-family: inherit; font-size: 16px; line-height: 24px; text-align: left; cursor: pointer; ' + w + '; color: ' + (act ? '#171c8f; font-weight: 700' : '#63666a') }; }),
       detailOpen: !!this.state.detail && animals.some((a) => a.vid === this.state.detail), closeDetail: () => this.setState({ detail: null }),
       d: (() => { const a = animals.find((x) => x.vid === this.state.detail); if (!a) return {}; const n = Number(a.vid), dot = (c) => 'flex: none; width: 32px; height: 32px; border-radius: 50%; background: ' + c, tg = 'display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 4px; font-size: 12px; line-height: 14px; font-weight: 500; white-space: nowrap; ';
-        return Object.assign({}, a, { heroTitle: isHeat ? 'Heat' : 'Health', heroTag: isHeat ? 'In heat' : 'Event ongoing', heroTagStyle: tg + (isHeat ? 'background: #8aaf4b; color: #202225' : 'background: #fddbdb; color: #8e0f0f'), duration: String(a.started).replace(' ago', ''),
+        return Object.assign({}, a, { showDnb: v2 && isHeat, heroTitle: isHeat ? 'Heat' : 'Health', heroTag: isHeat ? 'In heat' : 'Event ongoing', heroTagStyle: tg + (isHeat ? 'background: #8aaf4b; color: #202225' : 'background: #fddbdb; color: #8e0f0f'), duration: String(a.started).replace(' ago', ''),
           events: isHeat ? [{ t: 'Heat detected', w: '15 Dec 2026 (a day ago)', dot: dot('#8aaf4b') }, { t: 'Insemination', w: '24 Nov 2026 (22 days ago)', dot: dot('#ff8800') }, { t: 'Lactation status changed', w: '7 Nov 2026 (39 days ago)', dot: dot('#20c997') }] : [{ t: 'Health alert', w: '16 Dec 2026 (today)', dot: dot('#ce0000') }, { t: 'Heat detected', w: '30 Nov 2026 (16 days ago)', dot: dot('#8aaf4b') }, { t: 'Lactation status changed', w: '7 Nov 2026 (39 days ago)', dot: dot('#20c997') }],
           info: [['Group', 'Default group'], ['VID', a.vid], ['EID', String(982000123450000 + n)], ['LID', 'None'], ['Age', a.kind === 'Heifer' ? '14 months' : (3 + n % 6) + ' years'], ['Gender', 'Female'], ['Active tag', (0x84c5c000 + n).toString(16)]].map(([l, v]) => ({ l, v })) }); })(),
       filterBtnB: 'position: relative; width: 40px; height: 40px; flex: none; display: flex; align-items: center; justify-content: center; padding: 0; border-radius: 999px; cursor: pointer; color: #171c8f; ' + (fCount > 0 ? 'border: 1px solid #171c8f; background: #e9eaf6' : 'border: 1px solid #dcdcda; background: transparent'),
       selAllBtnStyle: 'display: inline-flex; align-items: center; gap: 4px; height: 36px; box-sizing: border-box; padding: 0 12px; border-radius: 4px; font-family: inherit; font-size: 14px; line-height: 18px; font-weight: 700; white-space: nowrap; cursor: pointer; ' + (allSelected ? 'border: 1px solid #7e81c7; background: #ffffff; color: #171c8f' : 'border: 1px solid #171c8f; background: #171c8f; color: #f7f7f7'),
+      showHint: v2 && !this.state.hintOff && this.state.view === 'cards' && n === 0 && fOn.length === 1 && fOn[0] === 'todo' && animals.length > 0, dismissHint: () => this.setState({ hintOff: true }),
+      hintItems: (() => { const bx = (c) => 'flex: none; width: 36px; height: 28px; border-radius: 4px; display: flex; align-items: center; justify-content: center; ' + c, it = (k, c, text) => ({ iSkip: k === 'skip', iInsem: k === 'insem', iHealth: k === 'health', iCheck: k === 'check', box: bx(c), text }); const grey = 'background: #dcdcda; color: #2c2f33', green = 'background: #1a771e; color: #ffffff', blue = 'background: #00aae8; color: #1b1c1e'; return isHeat ? [it('skip', grey, 'Skip this heat only. She comes back at her next heat.'), it('insem', green, 'Inseminated.')] : [it('check', grey, 'Nothing wrong: closes the alert.'), it('health', blue, 'Needs treatment: moves her to To treat.')]; })(),
+      dnbOpen: !!this.state.dnb, dnbTitle: 'Mark ' + this.state.dnb + ' as do not breed?', askDnb: () => this.setState({ dnb: this.state.detail }), closeDnb: () => this.setState({ dnb: null }), confirmDnb: () => { const id = this.state.dnb; this.setState({ dnb: null, detail: null }); this.apply([id], 'dnb'); },
       toastKey: this.state.toastKey || 0,
-      title: c.title, tab: c.tab, count: this.data().filter((d) => st[d.vid] !== 'ignored').length,
+      title: c.title, tab: c.tab, count: this.data().filter((d) => st[d.vid] !== 'ignored' && st[d.vid] !== 'dnb').length,
       animals, cardView: this.state.view === 'cards', tableView: this.state.view === 'table',
       noSel: dis, slidePText: 'Slide to ' + c.pVerb, slideSText: 'Slide to ' + c.sVerb,
       openFilter: () => this.setState({ filterOpen: true, draft: JSON.parse(JSON.stringify(this.state.flt || this.emptyF())) }),
@@ -645,7 +676,7 @@ class Component extends DCLogic {
     const h = params();
     if (!h.get('l')) { document.getElementById('menu').hidden = false; return; }
     const { createApp, reactive, watchEffect } = Vue;
-    const props = reactive({ list: h.get('l') || 'heat', network: ({ offline: 'No connection', error: 'Server error' })[h.get('net')] || 'Online', bulk: h.get('bulk') || 'Tap' });
+    const props = reactive({ version: h.get('v') === '2' ? 2 : 1, list: h.get('l') || 'heat', network: ({ offline: 'No connection', error: 'Server error' })[h.get('net')] || 'Online', bulk: h.get('bulk') || 'Tap' });
     const comp = new Component(props);
     comp.props = props; comp.state = reactive(comp.state);
     createApp({

@@ -15,7 +15,8 @@ Published with GitHub Pages: <https://shuqi-xiong.github.io/user-testing-session
 Add these to the end of the session URL:
 
 - `#l=heat` for the Heat list, `#l=health` for the Health list (older links with `o=4.1&` still work)
-- No hash: menu with both lists
+- Add `&v=2` for version 2, built after the first session (new icons, a first-use hint, Do not breed on the animal page, a clearer card/list switch). Without it you get version 1, as tested in December 2026
+- No hash: menu with both versions and lists
 - `&net=offline` or `&net=error` to show the offline and failure states
 - Reload the page to reset the data
 - `2026-12-action-marking/qr.html` has a QR code for each list, to scan or print
